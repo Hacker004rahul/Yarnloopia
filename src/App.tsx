@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, Check, ChevronRight, CircleHelp, Crown, Gift, Heart, Home, LayoutGrid, Lightbulb, LockKeyhole, Minus, Music2, Play, Plus, RotateCcw, Settings, ShoppingBag, Sparkles, Star, Volume2, WandSparkles, Scissors, Hammer, Undo2, Wind, AlertTriangle } from 'lucide-react'
+import { ArrowLeft, Check, ChevronRight, CircleHelp, Crown, Gift, Home, LayoutGrid, Lightbulb, LockKeyhole, Minus, Music2, Play, Plus, RotateCcw, Settings, ShoppingBag, Sparkles, Star, Target, Volume2, WandSparkles, Scissors, Hammer, Undo2, Wind, AlertTriangle } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { boosterCosts, TEMPORARY_STRAND_CAPACITY, toolCosts, useGameStore, type GraphicsQuality, type Screen, type ToolId } from './store'
 import { GAME_CONFIG, getAdditionalSlotPrice } from './game/config'
@@ -7,9 +7,9 @@ import { levels } from './game/levels'
 import { installAudioUnlock, playAudio, preloadAudio, syncAudioSettings } from './game/audio'
 import { getSpecialEffect } from './game/specialYarn'
 import type { YarnStrandDefinition } from './game/strandData'
-import { Badge, Basket, Button, CoinIcon, CurrencyPill, IconButton, KnittedBroomArt, KnittedGiftArt, KnittedHammerArt, KnittedScissorsArt, Modal, Panel, Slot, TangledKittenArt, ToolButton, WoolFlowerArt, WoundWoolBall, YarnBall } from './ui/components'
+import { Badge, Basket, Button, CoinIcon, CurrencyPill, IconButton, KnittedBroomArt, KnittedGiftArt, KnittedHammerArt, KnittedScissorsArt, Modal, Panel, Slot, TangledKittenArt, ToolButton, YarnBall } from './ui/components'
+import { BrandPlaqueLogo, HomeSvgDefs, PastelMushroomDiorama, PastelSideBall, SettingsGearSvg } from './components/HomeRedesignArt'
 const YarnSculpture = lazy(() => import('./game/YarnSculpture'))
-const HomeYarnArt = lazy(() => import('./components/HomeYarnArt'))
 const TemporaryYarnPools = lazy(() => import('./game/TemporaryYarnPools'))
 
 const yarns = ['#f27a99', '#79c995', '#ffb54d', '#64c8dc', '#9b88d7']
@@ -22,13 +22,6 @@ const objectiveColors = [
   { color: '#75c931', label: 'Green' }, { color: '#e68123', label: 'Orange' },
   { color: '#fff1d0', label: 'Cream' }, { color: '#c62837', label: 'Berry' },
 ]
-
-function Logo({ compact = false }: { compact?: boolean }) {
-  return <div className={`brand ${compact ? 'brand-small' : ''}`} aria-label="Yarnloopia">
-    <div className="brand-mark"><span className="thread thread-a"/><span className="thread thread-b"/><span className="thread thread-c"/><Heart className="brand-heart" fill="currentColor"/></div>
-    <div><div className="brand-word">YARN<span>LOOPIA</span></div>{!compact && <div className="tagline">UNRAVEL. COLLECT. CONQUER.</div>}</div>
-  </div>
-}
 
 function CoinChangeToast() {
   const coins = useGameStore(state => state.coins)
@@ -240,25 +233,24 @@ function Menu({ go }: { go: (s: Screen) => void }) {
   const level = useGameStore(s => s.level)
   const levelStars = useGameStore(s => s.levelStars)
   const unlockedLevels = useGameStore(s => s.unlockedLevels)
-  const toolInventory = useGameStore(s => s.toolInventory)
   const lastDailyClaim = useGameStore(s => s.lastDailyClaim)
   const totalStars = Object.values(levelStars).reduce((sum, value) => sum + value, 0)
-  const totalTools = toolInventory.hammer + toolInventory.scissors + toolInventory.broom
   const currentDefinition = levels[level - 1] ?? levels[0]
   const now = new Date()
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
   const dailyReady = lastDailyClaim !== today
 
-  // Vertical stack of 4 upcoming levels rising from the PLAY button (Yarn Fever home stack style)
+  // Vertical stack of 4 upcoming levels rising from the PLAY button
   const stackStart = Math.min(levels.length - 3, Math.max(1, level))
   const stackLevels = [stackStart + 3, stackStart + 2, stackStart + 1, stackStart]
     .filter(n => n >= 1 && n <= levels.length)
 
   return <main className="home-screen yf-mobile-shell">
+    <HomeSvgDefs />
     <MobileTopBar
       left={
         <button type="button" className="yf-gear-btn" onClick={() => go('settings')} aria-label="Settings">
-          <Settings size={19}/>
+          <SettingsGearSvg />
         </button>
       }
       center={
@@ -270,41 +262,17 @@ function Menu({ go }: { go: (s: Screen) => void }) {
       onAddCoins={() => go('shop')}
     />
 
-    <div className="yf-side-rails">
-      <button type="button" className={`yf-side-badge yf-side-daily ${dailyReady ? 'is-ready' : ''}`} onClick={() => go('daily')}>
-        <Gift size={18}/>
-        <span>{dailyReady ? 'READY!' : 'DAILY'}</span>
-      </button>
-      <div className="yf-home-logo">
-        <Logo compact/>
-      </div>
-      <button type="button" className="yf-side-badge yf-side-tools" onClick={() => go('shop')}>
-        <WandSparkles size={18}/>
-        <span>×{totalTools}</span>
-      </button>
+    <div className="yr-brand-row">
+      <BrandPlaqueLogo />
     </div>
 
     <section className="home-hero yf-home-stage">
       <div className="home-art yf-home-diorama">
-        <span className="yf-wool-hoop" aria-hidden="true">
-          <i className="yf-hoop-flower yf-hoop-flower--left"><WoolFlowerArt color="#FFB738" size={26}/></i>
-          <i className="yf-hoop-flower yf-hoop-flower--right"><WoolFlowerArt color="#FF7A94" size={26}/></i>
-        </span>
-        <span className="home-art-halo"/>
-        <Suspense fallback={<div className="home-art-fallback"><YarnBall color={yarns[0]} size="lg"/><YarnBall color={yarns[1]} size="md"/><YarnBall color={yarns[2]} size="sm"/></div>}>
-          <HomeYarnArt/>
-        </Suspense>
-        <span className="yf-wool-plinth" aria-hidden="true"/>
-        <Sparkles className="home-spark home-spark-a"/>
-        <Sparkles className="home-spark home-spark-b"/>
+        <PastelMushroomDiorama />
       </div>
 
-      <span className="yf-corner-yarn yf-corner-yarn--left" aria-hidden="true">
-        <WoundWoolBall light="#F1E9FF" mid="#C9B6F5" dark="#9A82DC" size={88} />
-      </span>
-      <span className="yf-corner-yarn yf-corner-yarn--right" aria-hidden="true">
-        <WoundWoolBall light="#FFF8D6" mid="#FFE28E" dark="#EEB84E" size={88} flip />
-      </span>
+      <PastelSideBall side="left" />
+      <PastelSideBall side="right" />
 
       <div className="yf-level-stack" aria-label="Upcoming level stack">
         {stackLevels.map((num, idx) => {
@@ -331,7 +299,7 @@ function Menu({ go }: { go: (s: Screen) => void }) {
     <button type="button" className="yf-juicy-play home-play" onClick={() => go('game')}>
       <span className="home-play-icon"><Play size={22} fill="currentColor"/></span>
       <span>
-        <strong>{level > 1 ? 'PLAY' : 'PLAY'}</strong>
+        <strong>PLAY</strong>
         <small>LEVEL {String(level).padStart(2, '0')} · {currentDefinition.title.toUpperCase()}</small>
       </span>
       <ChevronRight size={22}/>
@@ -1251,21 +1219,23 @@ function Subpage({ screen, go, onBack }: { screen: Screen; go: (s: Screen) => vo
   const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`
   const title = { settings: 'Settings', levels: 'Choose a level', shop: 'Yarn shop', daily: 'Daily Reward' }[screen as 'settings'|'levels'|'shop'|'daily'] || 'Settings'
   const showDock = screen === 'daily'
-  return <main className="subpage yf-mobile-shell">
+  return <main className={`subpage yf-mobile-shell ${screen === 'settings' ? 'subpage--settings' : ''}`}>
     <MobileTopBar
       left={<button type="button" className="yf-gear-btn yf-back-circle" onClick={onBack} aria-label="Back"><ArrowLeft size={19}/></button>}
       center={<div className="yf-ribbon-title yf-ribbon-cyan"><span>{title.toUpperCase()}</span></div>}
       onAddCoins={() => go(screen === 'shop' ? 'daily' : 'shop')}
     />
     <section className="sub-card yf-sub-card">
-    {screen==='settings' && <div className="settings-list">
-      <div className="setting-row"><span className="setting-icon"><Music2/></span><span><strong>Background music</strong><small>Cozy tunes while you play</small></span><button className={`toggle ${music?'on':''}`} onClick={()=>setMusic(!music)} aria-label="Toggle music"><i/></button></div>
-      <div className="setting-slider-row"><span><strong>Music volume</strong><small>{Math.round(musicVolume*100)}%</small></span><input type="range" min="0" max="1" step="0.05" value={musicVolume} onChange={event=>setMusicVolume(Number(event.target.value))} disabled={!music} aria-label="Music volume"/></div>
-      <div className="setting-row"><span className="setting-icon"><Volume2/></span><span><strong>Sound effects</strong><small>Little pops and plinks</small></span><button className={`toggle ${sound?'on':''}`} onClick={()=>setSound(!sound)} aria-label="Toggle sound effects"><i/></button></div>
-      <div className="setting-slider-row"><span><strong>Sound volume</strong><small>{Math.round(soundVolume*100)}%</small></span><input type="range" min="0" max="1" step="0.05" value={soundVolume} onChange={event=>setSoundVolume(Number(event.target.value))} disabled={!sound} aria-label="Sound effects volume"/></div>
-      <div className="setting-row"><span className="setting-icon"><Sparkles/></span><span><strong>Particle effects</strong><small>Wool fibres, sparkles and confetti</small></span><button className={`toggle ${particles?'on':''}`} onClick={()=>setParticles(!particles)} aria-label="Toggle particle effects"><i/></button></div>
-      <div className="setting-row"><span className="setting-icon"><Settings/></span><span><strong>Graphics quality</strong><small>Lower this on older devices</small></span><div className="quality-options">{(['high','balanced','low'] as GraphicsQuality[]).map(quality=><button key={quality} className={graphicsQuality===quality?'selected':''} onClick={()=>setGraphicsQuality(quality)} aria-pressed={graphicsQuality===quality}>{quality[0].toUpperCase()}</button>)}</div></div>
-      <div className="setting-row"><span className="setting-icon"><CircleHelp/></span><span><strong>How to play</strong><small>{helpOpen?'Tap a glowing stitch, collect it in a slot, then sort by colour.':'Learn the loops'}</small></span><button className="help-toggle" onClick={()=>setHelpOpen(v=>!v)} aria-label="Toggle how to play"><ChevronRight/></button></div>
+    {screen==='settings' && <div className="settings-list yr-settings-list">
+      <div className="yr-settings-section"><span>SOUND</span><i/></div>
+      <div className="setting-row"><span className="setting-icon yr-s-icon yr-s-icon--lav"><Music2 size={18}/></span><span><strong>Background music</strong><small>Cozy tunes while you play</small></span><button type="button" className={`toggle yr-toggle ${music?'on':''}`} onClick={()=>setMusic(!music)} aria-label="Toggle music"><i/></button></div>
+      <div className="setting-slider-row yr-slider-row"><span><strong>Music volume</strong><small>{Math.round(musicVolume*100)}%</small></span><input type="range" min="0" max="1" step="0.05" value={musicVolume} style={{ '--val': `${Math.round(musicVolume*100)}%` } as CSSProperties} onChange={event=>setMusicVolume(Number(event.target.value))} disabled={!music} aria-label="Music volume"/></div>
+      <div className="setting-row"><span className="setting-icon yr-s-icon yr-s-icon--sky"><Volume2 size={18}/></span><span><strong>Sound effects</strong><small>Little pops and plinks</small></span><button type="button" className={`toggle yr-toggle ${sound?'on':''}`} onClick={()=>setSound(!sound)} aria-label="Toggle sound effects"><i/></button></div>
+      <div className="setting-slider-row yr-slider-row"><span><strong>Sound volume</strong><small>{Math.round(soundVolume*100)}%</small></span><input type="range" min="0" max="1" step="0.05" value={soundVolume} style={{ '--val': `${Math.round(soundVolume*100)}%` } as CSSProperties} onChange={event=>setSoundVolume(Number(event.target.value))} disabled={!sound} aria-label="Sound effects volume"/></div>
+      <div className="yr-settings-section"><span>PLAY</span><i/></div>
+      <div className="setting-row"><span className="setting-icon yr-s-icon yr-s-icon--pink"><Sparkles size={18}/></span><span><strong>Particle effects</strong><small>Wool fibres, sparkles and confetti</small></span><button type="button" className={`toggle yr-toggle ${particles?'on':''}`} onClick={()=>setParticles(!particles)} aria-label="Toggle particle effects"><i/></button></div>
+      <div className="setting-row"><span className="setting-icon yr-s-icon yr-s-icon--mint"><Target size={18}/></span><span><strong>Graphics quality</strong><small>Lower this on older devices</small></span><div className="quality-options yr-quality-options">{(['high','balanced','low'] as GraphicsQuality[]).map(quality=><button key={quality} type="button" className={graphicsQuality===quality?'selected':''} onClick={()=>setGraphicsQuality(quality)} aria-pressed={graphicsQuality===quality}>{quality[0].toUpperCase()}</button>)}</div></div>
+      <div className="setting-row"><span className="setting-icon yr-s-icon yr-s-icon--butter"><CircleHelp size={18}/></span><span><strong>How to play</strong><small>{helpOpen?'Tap any yarn section, match baskets by colour, and use slots smartly.':'Learn the loops'}</small></span><button type="button" className="help-toggle" onClick={()=>setHelpOpen(v=>!v)} aria-label="Toggle how to play"><ChevronRight size={18}/></button></div>
     </div>}
     {screen==='levels' && <><div className="level-progress-note">{completedLevels.length} / {levels.length} COMPLETE <span>·</span> {unlockedLevels.length} UNLOCKED</div><div className="level-grid">{Array.from({length:levels.length},(_,i)=>{const number=i+1,unlocked=unlockedLevels.includes(number),completed=completedLevels.includes(number),stars=levelStars[number]??0;return <button key={number} disabled={!unlocked} className={`level-chip ${number===currentLevel?'selected':''} ${completed?'completed-level':''} ${!unlocked?'locked-level':''}`} onClick={()=>unlocked&&setLevel(number)} aria-label={`Level ${number}${completed?`, ${stars} stars`:' '}${unlocked?' unlocked':' locked'}`}>{!unlocked&&<LockKeyhole size={13}/>}<strong>{number}</strong><span>{completed?<span className="level-stars" aria-label={`${stars} stars`}>{'★'.repeat(stars)}{'☆'.repeat(3-stars)}</span>:unlocked?'PLAY':'LOCKED'}</span></button>})}</div><div className="level-wallet"><CoinIcon size={16}/> {levelCoins.toLocaleString()} coins</div></>}
     {screen==='shop' && <div className="shop-content"><div className="shop-bag"><YarnBall color={yarns[0]} size="lg"/><YarnBall color={yarns[2]} size="md"/><YarnBall color={yarns[3]} size="sm"/></div><p>Spend coins to make room for more yarn.</p><div className="shop-offers">
@@ -1277,8 +1247,9 @@ function Subpage({ screen, go, onBack }: { screen: Screen; go: (s: Screen) => vo
       <button disabled={levelCoins<toolCosts.broom} onClick={()=>buyTool('broom')}><span className="offer-icon" style={{background:'#e8f5e9',color:'#388e3c'}}><Wind size={18}/></span><span><strong>Broom ×1</strong><small>Return a waiting yarn · {toolInventory.broom} owned</small></span><b><CoinIcon size={14}/>{toolCosts.broom}</b></button>
     </div></div>}
     {screen==='daily' && <div className="daily-content"><div className="gift-box"><Gift size={62}/></div><h2>{lastDailyClaim===today?'Lovely! Come back tomorrow.':'A little gift for your yarn basket'}</h2><p>{lastDailyClaim===today?'Today\'s 100 coin reward has been collected.':'Collect 100 coins for today\'s puzzle.'}</p><button className="primary-button reward-claim" disabled={lastDailyClaim===today} onClick={claimDailyReward}>{lastDailyClaim===today?'CLAIMED TODAY':'CLAIM 100 COINS'} <CoinIcon size={18}/></button></div>}
-    <button className="yf-juicy-play sub-cta" onClick={()=>screen==='levels'?setLevel(currentLevel):onBack()}>{screen==='settings'?'SAVE & BACK':screen==='levels'?`PLAY LEVEL ${currentLevel}`:'BACK HOME'} <ChevronRight size={20}/></button>
+    <button className="yf-juicy-play sub-cta" onClick={()=>screen==='levels'?setLevel(currentLevel):onBack()}><span>{screen==='settings'?'SAVE & BACK':screen==='levels'?`PLAY LEVEL ${currentLevel}`:'BACK HOME'}</span> <ChevronRight size={20}/></button>
   </section>
+  {screen==='settings' && <button className="yf-juicy-play sub-cta yr-settings-save" onClick={onBack}><span/><strong>SAVE & BACK</strong><ChevronRight size={22}/></button>}
   {showDock ? <MobileDock active="daily" go={go} dailyReady={lastDailyClaim !== today}/> : <div className="subpage-footer">YARNLOOPIA <span>·</span> UNRAVEL. COLLECT. CONQUER.</div>}
   </main>
 }

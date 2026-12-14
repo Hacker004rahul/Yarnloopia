@@ -135,10 +135,12 @@ function KnittedMushroom({
   useDisposable(capGeometry)
   useDisposable(gillGeometry)
 
-  const stemTop = stemHeight - 0.1
-  const bellDrop = Math.abs(Math.cos(DOME_CUT)) * capHeight
-  const capCenterY = stemTop + bellDrop * 0.95
-  const gillY = stemTop - 0.005
+    const stemTop = stemHeight - 0.1
+    const bellDrop = Math.abs(Math.cos(DOME_CUT)) * capHeight
+    const capCenterY = stemTop + bellDrop * 0.95
+    const gillY = stemTop - 0.005
+    const collarGeo = useMemo(() => new THREE.TorusGeometry(capRadius * 0.92, capRadius * 0.075, 14, 48), [capRadius])
+    useDisposable(collarGeo)
   const spots = useMemo(() => capSpots.map(([x, y, z]) => {
     const length = Math.hypot(x, y, z)
     return [x / length, y / length, z / length] as Vec3
@@ -158,6 +160,14 @@ function KnittedMushroom({
       <group ref={capTilt} position={[0, capCenterY, 0]}>
         <mesh geometry={capGeometry} material={capMaterial} scale={[1, capHeight / capRadius, 1]} castShadow receiveShadow />
         <mesh geometry={capGeometry} material={capFuzzMaterial} scale={[1.028, (capHeight / capRadius) * 1.028, 1.028]} />
+        <mesh
+          geometry={collarGeo}
+          material={capMaterial}
+          position={[0, -bellDrop * 0.72, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          castShadow
+          receiveShadow
+        />
         {spots.map(([x, y, z], index) => (
           <mesh
             key={index}
@@ -190,51 +200,33 @@ function KnittedMushroom({
   )
 }
 
-type FlowerProps = {
+function GroundBlossom({
+  position,
+  petalMaterial,
+  centerMaterial,
+  spotGeometry,
+}: {
   position: Vec3
-  stemHeight: number
   petalMaterial: THREE.Material
   centerMaterial: THREE.Material
-  stemMaterial: THREE.Material
-  leafMaterial: THREE.Material
-}
-
-function KnittedFlower({ position, stemHeight, petalMaterial, centerMaterial, stemMaterial, leafMaterial }: FlowerProps) {
-  const stemGeometry = useMemo(() => createKnitCylinderGeometry(0.04, 0.058, stemHeight, 8, 14, 0.022), [stemHeight])
-  const petalGeometry = useMemo(() => createKnitSphereGeometry(0.2, 7, 4, 0.032), [])
-  const centerGeometry = useMemo(() => createKnitSphereGeometry(0.16, 8, 5, 0.036), [])
-  const leafGeometry = useMemo(() => createKnitSphereGeometry(0.2, 6, 4, 0.026), [])
-  useDisposable(stemGeometry)
-  useDisposable(petalGeometry)
-  useDisposable(centerGeometry)
-  useDisposable(leafGeometry)
-
-  const head = useRef<THREE.Group>(null)
-  useFrame(({ clock }) => {
-    if (!head.current) return
-    head.current.rotation.z = Math.sin(clock.elapsedTime * 0.6) * 0.035
-    head.current.rotation.x = Math.cos(clock.elapsedTime * 0.48) * 0.03
-  })
-  const petals = Array.from({ length: 8 }, (_, index) => (index * Math.PI * 2) / 8)
+  spotGeometry: THREE.BufferGeometry
+}) {
   return (
-    <group position={position}>
-      <mesh geometry={stemGeometry} material={stemMaterial} position={[0, stemHeight / 2 - 0.12, 0]} rotation={[0.08, 0, 0.06]} castShadow />
-      <mesh geometry={leafGeometry} material={leafMaterial} position={[0.14, stemHeight * 0.36, 0.02]} rotation={[0.1, 0.5, 0.9]} scale={[0.72, 0.28, 1.38]} castShadow />
-      <mesh geometry={leafGeometry} material={leafMaterial} position={[-0.12, stemHeight * 0.56, 0]} rotation={[0.1, -0.7, -1]} scale={[0.64, 0.25, 1.18]} castShadow />
-      <group ref={head} position={[0, stemHeight - 0.12, 0]}>
-        {petals.map((angle, index) => (
+    <group position={position} rotation={[0.3, 0.1, 0]}>
+      {[0, 1, 2, 3, 4].map(idx => {
+        const ang = (idx * Math.PI * 2) / 5
+        return (
           <mesh
-            key={index}
-            geometry={petalGeometry}
+            key={idx}
+            geometry={spotGeometry}
             material={petalMaterial}
-            position={[Math.sin(angle) * 0.235, index % 2 === 0 ? 0.012 : -0.004, Math.cos(angle) * 0.235]}
-            rotation={[0.34, angle, 0]}
-            scale={[0.84, 0.62, 1.3]}
+            position={[Math.cos(ang) * 0.1, 0, Math.sin(ang) * 0.1]}
+            scale={[0.07, 0.038, 0.07]}
             castShadow
           />
-        ))}
-        <mesh geometry={centerGeometry} material={centerMaterial} scale={[1, 0.8, 1]} position={[0, 0.03, 0]} castShadow />
-      </group>
+        )
+      })}
+      <mesh geometry={spotGeometry} material={centerMaterial} position={[0, 0.015, 0]} scale={[0.065, 0.042, 0.065]} />
     </group>
   )
 }
@@ -304,27 +296,27 @@ function GardenScene({ compact }: { compact: boolean }) {
   useDisposable(knitTex)
 
   const materials = useMemo(() => ({
-    cap: makeWoolMat('#f598ba', knitTex, 7, 3, 0.068),
-    capFuzz: makeFuzzMat('#ffd4e3', fuzzTex, 0.3),
-    capSmall: makeWoolMat('#92cbf0', knitTex, 5, 3, 0.062),
-    capSmallFuzz: makeFuzzMat('#d2ecfc', fuzzTex, 0.28),
-    capMini: makeWoolMat('#c3aff4', knitTex, 4, 2, 0.056),
-    capMiniFuzz: makeFuzzMat('#ebe2ff', fuzzTex, 0.28),
-    stem: makeWoolMat('#faf1df', knitTex, 5, 7, 0.058),
-    spot: makeWoolMat('#fffcf4', knitTex, 2, 2, 0.032),
-    sage: makeWoolMat('#93dcab', knitTex, 8, 4, 0.068),
-    mint: makeWoolMat('#7cc894', knitTex, 4, 3, 0.06),
-    petal: makeWoolMat('#ffb392', knitTex, 4, 3, 0.06),
-    petalPink: makeWoolMat('#ff9db8', knitTex, 4, 3, 0.06),
-    butter: makeWoolMat('#ffe28e', knitTex, 3, 2, 0.055),
-    yarnCore: makeWoolMat('#ec8868', twistTex, 8, 2, 0.068),
-    yarnStrand: makeWoolMat('#ffac8d', twistTex, 14, 2, 0.08),
-    yarnFuzz: makeFuzzMat('#ffd4c4', fuzzTex, 0.32),
-    goldStrand: makeWoolMat('#ffe28e', twistTex, 12, 2, 0.072),
-    goldCore: makeWoolMat('#eeb84e', twistTex, 8, 2, 0.06),
-    pedestal: makeWoolMat('#faf2e3', knitTex, 10, 2, 0.052),
-    braidRim: makeWoolMat('#f0e2c9', twistTex, 22, 2, 0.07),
-    blush: makeWoolMat('#e6d5bc', knitTex, 8, 2, 0.045),
+    cap: makeWoolMat('#ed83a8', knitTex, 7, 3, 0.075),
+    capFuzz: makeFuzzMat('#ffc5d9', fuzzTex, 0.28),
+    capSmall: makeWoolMat('#7abae8', knitTex, 5, 3, 0.068),
+    capSmallFuzz: makeFuzzMat('#c2e3fb', fuzzTex, 0.26),
+    capMini: makeWoolMat('#ae94ea', knitTex, 4, 2, 0.062),
+    capMiniFuzz: makeFuzzMat('#dfd3fc', fuzzTex, 0.26),
+    stem: makeWoolMat('#f4ead6', knitTex, 5, 7, 0.062),
+    spot: makeWoolMat('#fffaf0', knitTex, 2, 2, 0.036),
+    sage: makeWoolMat('#7ad098', knitTex, 8, 4, 0.072),
+    mint: makeWoolMat('#69bc87', knitTex, 4, 3, 0.064),
+    petal: makeWoolMat('#ffac8d', knitTex, 4, 3, 0.064),
+    petalPink: makeWoolMat('#ff94b3', knitTex, 4, 3, 0.064),
+    butter: makeWoolMat('#ffe084', knitTex, 3, 2, 0.058),
+    yarnCore: makeWoolMat('#e27452', twistTex, 8, 2, 0.075),
+    yarnStrand: makeWoolMat('#f29273', twistTex, 14, 2, 0.088),
+    yarnFuzz: makeFuzzMat('#ffc8b5', fuzzTex, 0.3),
+    goldStrand: makeWoolMat('#ffe28e', twistTex, 12, 2, 0.075),
+    goldCore: makeWoolMat('#eeb84e', twistTex, 8, 2, 0.062),
+    pedestal: makeWoolMat('#f4ead6', knitTex, 10, 2, 0.058),
+    braidRim: makeWoolMat('#eadbc2', twistTex, 22, 2, 0.076),
+    blush: makeWoolMat('#decbb0', knitTex, 8, 2, 0.05),
   }), [knitTex, twistTex, fuzzTex])
 
   useEffect(() => () => {
@@ -341,6 +333,23 @@ function GardenScene({ compact }: { compact: boolean }) {
   const moundGeometry = useMemo(() => createKnitSphereGeometry(1, 26, 14, 0.07), [])
   const pebbleGeometry = useMemo(() => createKnitSphereGeometry(0.15, 8, 5, 0.026), [])
   const tuftGeometry = useMemo(() => createKnitSphereGeometry(0.14, 6, 4, 0.032), [])
+  const coralTailGeometry = useMemo(() => {
+    const CurveCtor = (THREE as unknown as {
+      CatmullRomCurve3: new (points: THREE.Vector3[]) => ConstructorParameters<typeof THREE.TubeGeometry>[0]
+    }).CatmullRomCurve3
+    return new THREE.TubeGeometry(
+      new CurveCtor([
+        new THREE.Vector3(-0.76, -0.98, 0.88),
+        new THREE.Vector3(-0.22, -1.1, 1.06),
+        new THREE.Vector3(0.45, -1.04, 0.98),
+        new THREE.Vector3(1.02, -0.94, 0.72),
+        new THREE.Vector3(1.18, -1.02, 0.54),
+      ]),
+      36,
+      0.055,
+      10,
+    )
+  }, [])
 
   useEffect(() => () => {
     spotGeometry.dispose()
@@ -350,7 +359,8 @@ function GardenScene({ compact }: { compact: boolean }) {
     moundGeometry.dispose()
     pebbleGeometry.dispose()
     tuftGeometry.dispose()
-  }, [spotGeometry, platformGeometry, baseGeometry, hoopGeometry, moundGeometry, pebbleGeometry, tuftGeometry])
+    coralTailGeometry.dispose()
+  }, [spotGeometry, platformGeometry, baseGeometry, hoopGeometry, moundGeometry, pebbleGeometry, tuftGeometry, coralTailGeometry])
 
   const group = useRef<THREE.Group>(null)
   useFrame(({ clock }) => {
@@ -391,15 +401,15 @@ function GardenScene({ compact }: { compact: boolean }) {
         flowerCenterMat={materials.butter}
       />
       <KnittedMushroom
-        position={[0.72, -0.94, 0.34]}
-        stemHeight={1.48}
-        stemRadius={0.19}
-        capRadius={0.54}
-        capHeight={0.3}
+        position={[0.78, -0.94, 0.24]}
+        stemHeight={1.58}
+        stemRadius={0.2}
+        capRadius={0.56}
+        capHeight={0.32}
         capMaterial={materials.capSmall}
         capFuzzMaterial={materials.capSmallFuzz}
         stemMaterial={materials.stem}
-        spotMaterial={materials.butter}
+        spotMaterial={materials.spot}
         spotGeometry={spotGeometry}
         spin={2.1}
       />
@@ -416,28 +426,14 @@ function GardenScene({ compact }: { compact: boolean }) {
         spotGeometry={spotGeometry}
         spin={3.6}
       />
-      <KnittedFlower
-        position={[0.98, -1.0, -0.32]}
-        stemHeight={2.05}
-        petalMaterial={materials.petalPink}
-        centerMaterial={materials.butter}
-        stemMaterial={materials.mint}
-        leafMaterial={materials.sage}
-      />
       <KnittedYarnBall
-        position={[-1.02, -0.78, 0.56]}
+        position={[-0.96, -0.78, 0.64]}
         radius={0.44}
         coreMaterial={materials.yarnCore}
         strandMaterial={materials.yarnStrand}
         fuzzMaterial={materials.yarnFuzz}
       />
-      <KnittedYarnBall
-        position={[-0.04, -0.88, -0.86]}
-        radius={0.24}
-        coreMaterial={materials.goldCore}
-        strandMaterial={materials.goldStrand}
-        fuzzMaterial={materials.yarnFuzz}
-      />
+      <mesh geometry={coralTailGeometry} material={materials.yarnStrand} castShadow receiveShadow />
 
       {tufts.map((tuft, index) => (
         <mesh
@@ -451,23 +447,10 @@ function GardenScene({ compact }: { compact: boolean }) {
         />
       ))}
 
-      {/* Little knitted ground blossom */}
-      <group position={[0.04, -0.54, 0.92]} rotation={[0.3, 0.1, 0]}>
-        {[0, 1, 2, 3, 4].map(idx => {
-          const ang = (idx * Math.PI * 2) / 5
-          return (
-            <mesh
-              key={idx}
-              geometry={spotGeometry}
-              material={materials.spot}
-              position={[Math.cos(ang) * 0.1, 0, Math.sin(ang) * 0.1]}
-              scale={[0.07, 0.038, 0.07]}
-              castShadow
-            />
-          )
-        })}
-        <mesh geometry={spotGeometry} material={materials.butter} position={[0, 0.015, 0]} scale={[0.065, 0.042, 0.065]} />
-      </group>
+      {/* Three pastel knitted blossoms along front meadow */}
+      <GroundBlossom position={[-0.24, -0.58, 0.88]} petalMaterial={materials.petalPink} centerMaterial={materials.butter} spotGeometry={spotGeometry} />
+      <GroundBlossom position={[0.26, -0.62, 0.84]} petalMaterial={materials.petal} centerMaterial={materials.butter} spotGeometry={spotGeometry} />
+      <GroundBlossom position={[0.92, -0.76, 0.62]} petalMaterial={materials.spot} centerMaterial={materials.butter} spotGeometry={spotGeometry} />
 
       {[[-1.24, -0.78, -0.58], [1.28, -0.74, -0.5], [0.34, -0.72, 0.72]].map(([x, y, z], index) => (
         <mesh
@@ -491,11 +474,11 @@ function YarnScene({ quality }: { quality: GraphicsQuality }) {
       <StudioLights
         quality={quality}
         shadows={quality !== 'low'}
-        keyIntensity={2.5}
+        keyIntensity={1.65}
         keyPosition={[-3.2, 6.2, 5.2]}
         shadowSize={quality === 'high' ? 1024 : 512}
         shadowExtent={4.2}
-        ambientIntensity={0.58}
+        ambientIntensity={0.44}
       />
       <GardenScene compact={compact} />
       <HeroCamera />
