@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.local
+.vite/
+screenshots/
+preview.log
+(m[[]l.color]
+
