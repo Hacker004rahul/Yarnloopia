@@ -274,3 +274,17 @@ export function PastelSideBall({ side }: { side: 'left' | 'right' }) {
     </svg>
   )
 }
+
+export function PastelScreenTitle({ subtitle }: { subtitle: string }) {
+  return (
+    <div className="yr-screen-header">
+      <div className="yr-screen-plaque" aria-label="Yarnloopia">
+        <i aria-hidden="true" />
+        <span>
+          YARN<b>LOOPIA</b>
+        </span>
+      </div>
+      <div className="yr-screen-sub">{subtitle}</div>
+    </div>
+  )
+}

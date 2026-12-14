@@ -7,8 +7,8 @@ import { levels } from './game/levels'
 import { installAudioUnlock, playAudio, preloadAudio, syncAudioSettings } from './game/audio'
 import { getSpecialEffect } from './game/specialYarn'
 import type { YarnStrandDefinition } from './game/strandData'
-import { Badge, Basket, Button, CoinIcon, CurrencyPill, IconButton, KnittedBroomArt, KnittedGiftArt, KnittedHammerArt, KnittedScissorsArt, Modal, Panel, Slot, TangledKittenArt, ToolButton, YarnBall } from './ui/components'
-import { BrandPlaqueLogo, HomeSvgDefs, PastelMushroomDiorama, PastelSideBall, SettingsGearSvg } from './components/HomeRedesignArt'
+import { Badge, Basket, Button, CoinIcon, CurrencyPill, IconButton, KnittedBroomArt, KnittedHammerArt, KnittedScissorsArt, Modal, Panel, Slot, TangledKittenArt, ToolButton, YarnBall } from './ui/components'
+import { BrandPlaqueLogo, HomeSvgDefs, PastelMushroomDiorama, PastelScreenTitle, PastelSideBall, SettingsGearSvg } from './components/HomeRedesignArt'
 const YarnSculpture = lazy(() => import('./game/YarnSculpture'))
 const TemporaryYarnPools = lazy(() => import('./game/TemporaryYarnPools'))
 
@@ -323,7 +323,6 @@ function LevelSelect({ onBack, go }: { onBack: () => void; go: (s: Screen) => vo
   const selectedStars = levelStars[selected] ?? 0
   const totalStars = Object.values(levelStars).reduce((sum, value) => sum + value, 0)
   const progress = Math.round((completedLevels.length / levels.length) * 100)
-  const previewColors = Array.from(new Set(selectedDefinition.layers.map(layer => layer.color))).slice(0, 3)
   const now = new Date()
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
   const dailyReady = lastDailyClaim !== today
@@ -337,23 +336,31 @@ function LevelSelect({ onBack, go }: { onBack: () => void; go: (s: Screen) => vo
     <MobileTopBar
       left={
         <button type="button" className="yf-gear-btn yf-back-circle" onClick={onBack} aria-label="Back to home">
-          <ArrowLeft size={19}/>
+          <ArrowLeft size={20}/>
         </button>
       }
-      center={<div className="yf-ribbon-title"><span>YARN TRAIL</span></div>}
+      center={
+        <div className="yf-star-pill" aria-label={`${totalStars} of ${levels.length * 3} stars`}>
+          <span className="yf-star-badge"><Star size={14} fill="currentColor"/></span>
+          <strong>{totalStars}<small>/{levels.length * 3}</small></strong>
+        </div>
+      }
       onAddCoins={() => go('shop')}
     />
 
+    <PastelScreenTitle subtitle="· YARN TRAIL ·" />
+
     <section className="yf-trail-progress">
       <div className="yf-trail-progress-row">
-        <span><Sparkles size={13}/> CHAPTER MAP · {completedLevels.length}/{levels.length}</span>
-        <strong><Star size={13} fill="currentColor"/> {totalStars}/{levels.length * 3}</strong>
+        <span>CHAPTER MAP · {completedLevels.length}/{levels.length}</span>
+        <strong><Star size={14} fill="currentColor"/> {totalStars}/{levels.length * 3}</strong>
       </div>
       <div className="yf-trail-bar"><span style={{ width: `${Math.max(4, progress)}%` }}/></div>
     </section>
 
     <section className="yf-trail-scroll" aria-label="All levels">
       <div className="yf-trail-list">
+        <span className="yr-trail-thread" aria-hidden="true"/>
         {levels.map((definition, idx) => {
           const id = definition.id
           const unlocked = unlockedLevels.includes(id)
@@ -362,35 +369,32 @@ function LevelSelect({ onBack, go }: { onBack: () => void; go: (s: Screen) => vo
           const isBoss = id % 4 === 0
           const stars = levelStars[id] ?? 0
           const colors = Array.from(new Set(definition.layers.map(layer => layer.color))).slice(0, 3)
-          const laneOffset = Math.sin(idx * 0.92) * 52
+          const alignSide = idx % 2 === 0 ? 'left' : 'right'
           return (
-            <div key={id} className="yf-trail-step" style={{ '--lane-x': `${laneOffset}px` } as CSSProperties}>
-              {idx < levels.length - 1 && <span className={`yf-trail-connector ${completed ? 'is-lit' : ''}`} aria-hidden="true"/>}
+            <div key={id} className={`yr-trail-row yr-trail-row--${alignSide}`}>
               <button
                 type="button"
-                className={`yf-trail-node ${completed ? 'is-complete' : ''} ${isCurrent ? 'is-current' : ''} ${isBoss ? 'is-boss' : ''} ${selected === id ? 'is-selected' : ''} ${!unlocked ? 'is-locked' : ''}`}
+                className={`yf-trail-node yr-trail-node ${completed ? 'is-complete' : ''} ${isCurrent ? 'is-current' : ''} ${isBoss ? 'is-boss' : ''} ${selected === id ? 'is-selected' : ''} ${!unlocked ? 'is-locked' : ''}`}
                 onClick={() => unlocked && setSelected(id)}
                 disabled={!unlocked}
                 aria-pressed={selected === id}
                 aria-label={`Level ${id}${unlocked ? '' : ', locked'}`}
               >
-                {isCurrent && <span className="yf-node-ping">NEXT</span>}
-                {isBoss && <span className="yf-node-crown"><Crown size={11} fill="currentColor"/></span>}
                 <strong className="yf-node-num">{String(id).padStart(2, '0')}</strong>
-                {!unlocked ? (
-                  <span className="yf-node-lock"><LockKeyhole size={12}/></span>
-                ) : (
-                  <span className="yf-node-swatches" aria-hidden="true">
-                    {colors.map((c, i) => <i key={`${c}-${i}`} style={{ background: c }}/>)}
-                  </span>
-                )}
+                <span className="yf-node-swatches" aria-hidden="true">
+                  {colors.map((c, i) => <i key={`${c}-${i}`} style={{ background: c }}/>)}
+                </span>
               </button>
-              <div className="yf-trail-caption">
+              <div className={`yf-trail-caption yr-trail-tag ${!unlocked ? 'is-locked' : ''}`}>
                 <span className="yf-trail-name">{definition.title}</span>
                 <span className="yf-trail-stars">
-                  {Array.from({ length: 3 }, (_, i) => (
-                    <Star key={i} size={11} fill={i < stars ? 'currentColor' : 'none'} className={i < stars ? 'lit' : ''}/>
-                  ))}
+                  {!unlocked ? (
+                    <LockKeyhole size={12}/>
+                  ) : (
+                    Array.from({ length: 3 }, (_, i) => (
+                      <Star key={i} size={12} fill={i < stars ? 'currentColor' : 'none'} className={i < stars ? 'lit' : ''}/>
+                    ))
+                  )}
                 </span>
               </div>
             </div>
@@ -399,14 +403,11 @@ function LevelSelect({ onBack, go }: { onBack: () => void; go: (s: Screen) => vo
       </div>
     </section>
 
-    <aside className="yf-trail-drawer">
-      <div className="yf-drawer-swatch" aria-hidden="true">
-        {previewColors.map((c, i) => <i key={`${c}-${i}`} style={{ background: c }}/>)}
-      </div>
+    <aside className="yf-trail-drawer yr-trail-drawer">
       <div className="yf-drawer-meta">
         <span>LVL {String(selected).padStart(2, '0')} · {selectedDefinition.difficulty.toUpperCase()} · +{selectedDefinition.reward.coins} COINS</span>
         <strong>{selectedDefinition.title}</strong>
-        <small>{selectedCompleted ? `${selectedStars}/3 ★ Completed` : selectedUnlocked ? `${selectedDefinition.layers.length} knitted layers` : 'Complete earlier levels to unlock'}</small>
+        <small>{selectedCompleted ? `${selectedStars}/3 ★ Completed · ${selectedDefinition.layers.length} knitted layers` : selectedUnlocked ? `${selectedDefinition.layers.length} knitted layers` : 'Complete earlier levels to unlock'}</small>
       </div>
       <button type="button" className="yf-drawer-play" onClick={play} disabled={!selectedUnlocked}>
         <Play size={18} fill="currentColor"/>
@@ -502,21 +503,25 @@ function Shop({ onBack, go }: { onBack: () => void; go: (s: Screen) => void }) {
     <MobileTopBar
       left={
         <button type="button" className="yf-gear-btn yf-back-circle" onClick={onBack} aria-label="Back">
-          <ArrowLeft size={19}/>
+          <ArrowLeft size={20}/>
         </button>
       }
-      center={<div className="yf-ribbon-title yf-ribbon-pink yf-shop-plaque"><YarnBall color="#e8485a" size="sm"/><span>YARN <em>SHOP</em></span></div>}
+      center={
+        <div className="yr-top-plaque" aria-label="Yarn Shop">
+          <i aria-hidden="true"/>
+          <span>YARN <b>SHOP</b></span>
+        </div>
+      }
       onAddCoins={() => setTab('coins')}
     />
 
-    <div className="yf-shop-awning" aria-hidden="true"/>
+    <div className="yr-shop-stripe" aria-hidden="true"/>
 
     <section className="yf-shop-featured">
-      <div className="yf-featured-icon"><KnittedGiftArt/></div>
+      <div className="yf-featured-icon"><Gift size={24}/></div>
       <div className="yf-featured-copy">
         <span className="yf-featured-tag">DAILY FREEBIE</span>
         <strong>+100 Yarn Coins</strong>
-        <small>{dailyClaimed ? 'Collected today · Reset tomorrow' : 'Claim your free daily coin bundle'}</small>
       </div>
       <button
         type="button"
@@ -1219,10 +1224,12 @@ function Subpage({ screen, go, onBack }: { screen: Screen; go: (s: Screen) => vo
   const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`
   const title = { settings: 'Settings', levels: 'Choose a level', shop: 'Yarn shop', daily: 'Daily Reward' }[screen as 'settings'|'levels'|'shop'|'daily'] || 'Settings'
   const showDock = screen === 'daily'
-  return <main className={`subpage yf-mobile-shell ${screen === 'settings' ? 'subpage--settings' : ''}`}>
+  return <main className={`subpage yf-mobile-shell ${screen === 'settings' ? 'subpage--settings' : screen === 'daily' ? 'subpage--daily' : ''}`}>
     <MobileTopBar
-      left={<button type="button" className="yf-gear-btn yf-back-circle" onClick={onBack} aria-label="Back"><ArrowLeft size={19}/></button>}
-      center={<div className="yf-ribbon-title yf-ribbon-cyan"><span>{title.toUpperCase()}</span></div>}
+      left={<button type="button" className="yf-gear-btn yf-back-circle" onClick={onBack} aria-label="Back"><ArrowLeft size={20}/></button>}
+      center={screen === 'daily'
+        ? <div className="yr-top-plaque yr-top-plaque--daily"><span>DAILY <b>REWARD</b></span></div>
+        : <div className="yf-ribbon-title yf-ribbon-cyan"><span>{title.toUpperCase()}</span></div>}
       onAddCoins={() => go(screen === 'shop' ? 'daily' : 'shop')}
     />
     <section className="sub-card yf-sub-card">
@@ -1246,7 +1253,7 @@ function Subpage({ screen, go, onBack }: { screen: Screen; go: (s: Screen) => vo
       <button disabled={levelCoins<toolCosts.scissors} onClick={()=>buyTool('scissors')}><span className="offer-icon" style={{background:'#fce4ec',color:'#c2185b'}}><Scissors size={18}/></span><span><strong>Magic Scissors ×1</strong><small>Cut a locked connection · {toolInventory.scissors} owned</small></span><b><CoinIcon size={14}/>{toolCosts.scissors}</b></button>
       <button disabled={levelCoins<toolCosts.broom} onClick={()=>buyTool('broom')}><span className="offer-icon" style={{background:'#e8f5e9',color:'#388e3c'}}><Wind size={18}/></span><span><strong>Broom ×1</strong><small>Return a waiting yarn · {toolInventory.broom} owned</small></span><b><CoinIcon size={14}/>{toolCosts.broom}</b></button>
     </div></div>}
-    {screen==='daily' && <div className="daily-content"><div className="gift-box"><Gift size={62}/></div><h2>{lastDailyClaim===today?'Lovely! Come back tomorrow.':'A little gift for your yarn basket'}</h2><p>{lastDailyClaim===today?'Today\'s 100 coin reward has been collected.':'Collect 100 coins for today\'s puzzle.'}</p><button className="primary-button reward-claim" disabled={lastDailyClaim===today} onClick={claimDailyReward}>{lastDailyClaim===today?'CLAIMED TODAY':'CLAIM 100 COINS'} <CoinIcon size={18}/></button></div>}
+    {screen==='daily' && <div className="daily-content yr-daily-card"><div className="gift-box yr-daily-gift"><Gift size={58}/></div><h2>{lastDailyClaim===today?'Lovely! Come back tomorrow.':'A little gift for your yarn basket'}</h2><p>{lastDailyClaim===today?'Today\'s 100 coin reward has been collected.':'Collect 100 coins for today\'s puzzle.'}</p><button className={`primary-button reward-claim ${lastDailyClaim===today?'is-claimed':''}`} disabled={lastDailyClaim===today} onClick={claimDailyReward}>{lastDailyClaim===today?'CLAIMED TODAY':'CLAIM 100 COINS'} <CoinIcon size={22}/></button><button type="button" className="yr-daily-back" onClick={onBack}><span>BACK HOME</span><ChevronRight size={20}/></button></div>}
     <button className="yf-juicy-play sub-cta" onClick={()=>screen==='levels'?setLevel(currentLevel):onBack()}><span>{screen==='settings'?'SAVE & BACK':screen==='levels'?`PLAY LEVEL ${currentLevel}`:'BACK HOME'}</span> <ChevronRight size={20}/></button>
   </section>
   {screen==='settings' && <button className="yf-juicy-play sub-cta yr-settings-save" onClick={onBack}><span/><strong>SAVE & BACK</strong><ChevronRight size={22}/></button>}

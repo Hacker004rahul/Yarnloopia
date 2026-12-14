@@ -1317,7 +1317,10 @@
  * Implements Yarnloopia Home Redesign pastel hierarchy with interactive 3D hero.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-.home-screen.yf-mobile-shell {
+.home-screen.yf-mobile-shell,
+.levels-screen.yf-mobile-shell,
+.shop-screen.yf-mobile-shell,
+.subpage.subpage--daily.yf-mobile-shell {
   background-color: #EADFFB !important;
   background-image:
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.34) 0 3px, rgba(150, 130, 200, 0.055) 3px 6px),
@@ -1327,56 +1330,41 @@
   box-shadow:
     inset 0 0 0 1.5px rgba(143, 123, 207, 0.25),
     0 20px 50px rgba(74, 46, 120, 0.26) !important;
+  color: #3F2D68 !important;
   overflow: hidden !important;
 }
 
-.shop-screen.yf-mobile-shell {
-  background-color: #A47249 !important;
-  background-image:
-    radial-gradient(ellipse at 32% 24%, rgba(255, 224, 182, 0.24) 0%, transparent 56%),
-    radial-gradient(ellipse at 50% 42%, #B58155 0%, #9B683F 62%, #7D4F2B 100%) !important;
-  border: 5px solid #D9A773 !important;
-  box-shadow:
-    inset 0 0 0 2px #6D3F1E,
-    inset 0 0 22px rgba(42, 18, 5, 0.24),
-    0 20px 50px rgba(42, 20, 7, 0.42) !important;
-  overflow: hidden !important;
-}
-
-/* Top bar pills */
+/* Top bar pills shared across Home, Levels, Shop, Daily */
 .home-screen .yf-mobile-topbar,
-.shop-screen .yf-mobile-topbar {
+.levels-screen .yf-mobile-topbar,
+.shop-screen .yf-mobile-topbar,
+.subpage--daily .yf-mobile-topbar {
   position: relative;
   z-index: 6;
   gap: 6px;
 }
 
-.home-screen .yf-gear-btn {
+.home-screen .yf-gear-btn,
+.levels-screen .yf-gear-btn,
+.shop-screen .yf-gear-btn,
+.subpage--daily .yf-gear-btn {
   min-width: 46px !important;
   min-height: 46px !important;
   border-radius: 50% !important;
   background: radial-gradient(circle at 35% 28%, #FFE9DC, #FFB8A0 70%, #F09378) !important;
   border: 2px dashed rgba(255, 255, 255, 0.88) !important;
-  color: #FFFFFF !important;
+  color: #6A4FB0 !important;
   box-shadow: 0 4px 0 #D9745C, 0 8px 14px rgba(90, 60, 140, 0.24) !important;
-}
-.shop-screen .yf-gear-btn {
-  min-width: 44px !important;
-  min-height: 44px !important;
-  border-radius: 15px !important;
-  background: linear-gradient(180deg, #FF993B 0%, #E7671C 100%) !important;
-  border: 2px dashed rgba(255, 240, 212, 0.9) !important;
-  color: #FFFDF8 !important;
-  box-shadow: 0 4px 0 #9D400E, 0 6px 12px rgba(42, 20, 7, 0.3) !important;
-}
-.shop-screen .yf-back-circle {
-  background: linear-gradient(180deg, #5BA8F2 0%, #3779CB 100%) !important;
-  border: 2px dashed rgba(255, 246, 232, 0.9) !important;
-  box-shadow: 0 4px 0 #215193, 0 6px 12px rgba(42, 20, 7, 0.3) !important;
 }
 
 .home-screen .yf-star-pill,
-.home-screen .yf-dark-coin-pill {
+.home-screen .yf-dark-coin-pill,
+.levels-screen .yf-star-pill,
+.levels-screen .yf-dark-coin-pill,
+.shop-screen .yf-star-pill,
+.shop-screen .yf-dark-coin-pill,
+.subpage--daily .yf-star-pill,
+.subpage--daily .yf-dark-coin-pill {
   position: relative;
   min-height: 42px;
   padding: 4px 8px 4px 6px !important;
@@ -1386,10 +1374,16 @@
   box-shadow: 0 4px 0 #8F7BCF, 0 8px 14px rgba(90, 60, 140, 0.22) !important;
   color: #3F2D68 !important;
 }
-.home-screen .yf-star-pill small {
+.home-screen .yf-star-pill small,
+.levels-screen .yf-star-pill small,
+.shop-screen .yf-star-pill small,
+.subpage--daily .yf-star-pill small {
   color: #5B4890 !important;
 }
-.home-screen .yf-star-badge {
+.home-screen .yf-star-badge,
+.levels-screen .yf-star-badge,
+.shop-screen .yf-star-badge,
+.subpage--daily .yf-star-badge {
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -1399,7 +1393,10 @@
   place-items: center;
   box-shadow: 0 1.5px 0 #C9902A;
 }
-.home-screen .yf-coin-add {
+.home-screen .yf-coin-add,
+.levels-screen .yf-coin-add,
+.shop-screen .yf-coin-add,
+.subpage--daily .yf-coin-add {
   min-width: 30px !important;
   min-height: 30px !important;
   border-radius: 50% !important;
@@ -1409,26 +1406,203 @@
   box-shadow: 0 2px 0 #4FA97C !important;
 }
 
-.shop-screen .yf-dark-coin-pill {
-  position: relative;
-  min-height: 40px;
-  padding: 4px 9px 4px 6px !important;
-  border-radius: var(--radius-pill) !important;
-  background: linear-gradient(180deg, #7A4826 0%, #5B3116 100%) !important;
-  border: 1.5px solid #44220D !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(244, 200, 142, 0.55),
-    0 3px 0 #3E1F0B,
-    0 6px 10px rgba(32, 15, 5, 0.28) !important;
-  color: #FFF9EE !important;
+/* Shared Subpage Centered YARNLOOPIA Banner + Subtitle (Levels, Shop, Daily) */
+.yr-screen-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  z-index: 5;
 }
-.shop-screen .yf-coin-add {
-  min-width: 26px !important;
-  min-height: 26px !important;
-  border-radius: 50% !important;
-  background: linear-gradient(180deg, #6CE04B, #30A81E) !important;
-  border: 1.5px solid #ECFFDF !important;
-  box-shadow: 0 2px 0 #1C7212 !important;
+.yr-screen-plaque {
+  position: relative;
+  width: min(290px, 84%);
+  height: 48px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F6ECF4 100%);
+  box-shadow: 0 4px 0 #CDBFE6, 0 8px 14px rgba(90, 60, 140, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.yr-screen-plaque::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  border: 2px dashed rgba(120, 90, 170, 0.35);
+  pointer-events: none;
+}
+.yr-screen-plaque i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFE0EA, #F7A3C0 55%, #D96B96);
+  box-shadow: inset 0 -3px 0 rgba(90, 44, 110, 0.2);
+}
+.yr-screen-plaque span {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  color: #3F2D68;
+}
+.yr-screen-plaque b {
+  color: #E0568C;
+  font-weight: 900;
+}
+.yr-screen-sub {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: #5B4890;
+}
+
+/* Levels — Chapter Map + Pastel Alternating Trail + Bottom Preview Card */
+.levels-screen .yf-trail-progress {
+  position: relative;
+  border-radius: 24px !important;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F3E9F6 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 5px 0 #CDBFE6, 0 10px 16px rgba(90, 60, 140, 0.18) !important;
+  padding: 11px 16px !important;
+}
+.levels-screen .yf-trail-progress::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 20px;
+  border: 1.5px dashed rgba(120, 90, 170, 0.32);
+  pointer-events: none;
+}
+.levels-screen .yf-trail-progress-row span { color: #3F2D68 !important; font-weight: 800; letter-spacing: 0.08em; }
+.levels-screen .yf-trail-progress-row strong { color: #3F2D68 !important; font-weight: 900; }
+.levels-screen .yf-trail-progress-row strong svg { color: #EEB84E !important; }
+.levels-screen .yf-trail-bar {
+  height: 13px !important;
+  border-radius: 7px !important;
+  background: #E7DCF5 !important;
+  box-shadow: inset 0 2px 0 rgba(90, 60, 140, 0.16) !important;
+}
+.levels-screen .yf-trail-bar > span {
+  background: linear-gradient(180deg, #C4F5D8 0%, #7FD6A6 100%) !important;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.08) !important;
+}
+.levels-screen .yf-trail-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px 18px 22px;
+}
+.yr-trail-thread {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  bottom: 28px;
+  transform: translateX(-50%);
+  border-left: 3px dashed rgba(150, 130, 210, 0.55);
+  pointer-events: none;
+}
+.yr-trail-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 112px;
+  gap: 8px;
+}
+.yr-trail-row--left { align-self: flex-start; margin-left: 16px; }
+.yr-trail-row--right { align-self: flex-end; margin-right: 16px; }
+.yr-trail-node {
+  width: 92px !important;
+  height: 82px !important;
+  border-radius: 26px !important;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F1E6F3 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 5px 0 #CDBFE6, 0 9px 12px rgba(90, 60, 140, 0.2) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.yr-trail-node .yf-node-num {
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  color: #8A2A5C !important;
+  line-height: 1;
+}
+.yr-trail-node.is-current {
+  background: linear-gradient(180deg, #C4F5D8 0%, #7FD6A6 100%) !important;
+  box-shadow: 0 5px 0 #4FA97C, 0 0 0 3px rgba(255, 255, 255, 0.72), 0 9px 12px rgba(60, 120, 100, 0.28) !important;
+}
+.yr-trail-node.is-current .yf-node-num { color: #15523A !important; }
+.yr-trail-node.is-selected:not(.is-current) {
+  box-shadow: 0 5px 0 #8F7BCF, 0 0 0 3px rgba(247, 163, 192, 0.82), 0 9px 14px rgba(90, 60, 140, 0.24) !important;
+}
+.yr-trail-node.is-locked { opacity: 0.72; }
+.yr-trail-node .yf-node-swatches { display: flex; gap: 4px; }
+.yr-trail-node .yf-node-swatches i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14), 0 0 0 1.5px #FFFFFF;
+}
+.yr-trail-tag {
+  min-width: 92px;
+  padding: 5px 12px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, #DCD0F8 0%, #BAA8EE 100%) !important;
+  box-shadow: 0 3px 0 #8F7BCF !important;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.yr-trail-tag .yf-trail-name {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #3F2D68 !important;
+}
+.yr-trail-tag .yf-trail-stars {
+  color: #D29024 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.yr-trail-tag.is-locked .yf-trail-stars { color: #C27B1E !important; }
+
+.yr-trail-drawer {
+  position: relative;
+  border-radius: 28px !important;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F3E9F6 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 5px 0 #CDBFE6, 0 10px 16px rgba(90, 60, 140, 0.2) !important;
+  padding: 12px 14px 12px 18px !important;
+}
+.yr-trail-drawer::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 24px;
+  border: 1.5px dashed rgba(120, 90, 170, 0.32);
+  pointer-events: none;
+}
+.yr-trail-drawer .yf-drawer-meta span { color: #5B4890 !important; font-size: 11px !important; }
+.yr-trail-drawer .yf-drawer-meta strong { color: #3F2D68 !important; font-size: 22px !important; }
+.yr-trail-drawer .yf-drawer-meta small { color: #5B4890 !important; }
+.yr-trail-drawer .yf-drawer-play {
+  min-width: 112px !important;
+  min-height: 54px !important;
+  border-radius: 28px !important;
+  background: linear-gradient(180deg, #C4F5D8 0%, #7FD6A6 100%) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.88) !important;
+  color: #15523A !important;
+  box-shadow: 0 5px 0 #4FA97C !important;
+  font-size: 19px !important;
 }
 
 /* Home centered pastel YARNLOOPIA plaque & Diorama (exact redesign match) */
@@ -1865,101 +2039,144 @@
   color: #15523A !important;
 }
 
-/* Yarn Shop: Candy-striped awning, Cream stitched Freebie, Brown Tab Pill, Cream 2-Col Cards */
-.shop-screen .yf-shop-awning {
-  height: 12px !important;
-  border-radius: var(--radius-pill) !important;
-  background:
-    repeating-linear-gradient(90deg, #E84E73 0 18px, #FFF4E0 18px 36px) !important;
-  border: 2px solid #C89763 !important;
-  box-shadow: 0 3px 0 #7E4E27 !important;
+.shop-screen .yf-gear-btn,
+.subpage--daily .yf-gear-btn {
+  min-width: 46px !important;
+  min-height: 46px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 28%, #E6DDFF, #B9A6F0 70%, #9A85DD) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.85) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 0 #7D68C4, 0 8px 14px rgba(90, 60, 140, 0.24) !important;
+}
+.yr-top-plaque {
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F6ECF4 100%);
+  box-shadow: 0 4px 0 #CDBFE6, 0 8px 14px rgba(90, 60, 140, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #3F2D68;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.yr-top-plaque::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  border: 1.5px dashed rgba(120, 90, 170, 0.35);
+  pointer-events: none;
+}
+.yr-top-plaque i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex: none;
+  background: radial-gradient(circle at 35% 30%, #FFE0EA, #F7A3C0 55%, #D96B96);
+  box-shadow: inset 0 -2px 0 rgba(90, 44, 110, 0.2);
+}
+.yr-top-plaque b { color: #E0568C; font-weight: 900; }
+.yr-shop-stripe {
+  flex: none;
+  width: 100%;
+  height: 13px;
+  border-radius: 7px;
+  background: repeating-linear-gradient(90deg, #F7A3C0 0 18px, #FFFDF8 18px 36px);
+  box-shadow: 0 3px 0 #CDBFE6, inset 0 0 0 2px rgba(255, 255, 255, 0.72);
 }
 .shop-screen .yf-shop-featured {
   position: relative;
-  padding: 10px 12px !important;
-  border-radius: 22px !important;
-  background: linear-gradient(180deg, #FFF7E4 0%, #F4DEC0 100%) !important;
-  border: 2px dashed #CF954C !important;
-  box-shadow: 0 5px 0 #956233, 0 8px 16px rgba(32, 15, 5, 0.25) !important;
+  padding: 9px 12px !important;
+  border-radius: 28px !important;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F3E9F6 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 5px 0 #CDBFE6, 0 8px 16px rgba(90, 60, 140, 0.2) !important;
 }
 .shop-screen .yf-featured-icon {
-  width: 54px !important;
-  height: 54px !important;
-  background: transparent !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, #FFDFEB 0%, #F7A3C0 100%) !important;
+  color: #4A1D3A !important;
   border: 0 !important;
-  box-shadow: none !important;
+  box-shadow: 0 3px 0 #D9779C !important;
+  display: grid;
+  place-items: center;
 }
-.shop-screen .yf-featured-tag {
-  color: #5B3116 !important;
-  font-size: 10px !important;
-  letter-spacing: 0.5px;
-}
-.shop-screen .yf-featured-copy strong {
-  color: #D92C56 !important;
-  font-size: 17px !important;
-}
-.shop-screen .yf-featured-copy small { color: #7C4F2B !important; }
+.shop-screen .yf-featured-tag { color: #5B4890 !important; font-size: 11px !important; }
+.shop-screen .yf-featured-copy strong { color: #E0568C !important; font-size: 18px !important; }
 .shop-screen .yf-featured-btn {
   min-width: 96px;
-  min-height: 44px;
-  padding: 8px 14px;
+  min-height: 40px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill) !important;
-  background: linear-gradient(180deg, #62C333, #2E8B14) !important;
-  border: 1.5px dashed #ECFFD9 !important;
-  color: #FFFFFF !important;
-  font-weight: 1000 !important;
-  box-shadow: 0 3px 0 #1B5A09 !important;
+  background: linear-gradient(180deg, #C4F5D8 0%, #7FD6A6 100%) !important;
+  border: 1.5px dashed rgba(255, 255, 255, 0.85) !important;
+  color: #15523A !important;
+  font-weight: 900 !important;
+  box-shadow: 0 3px 0 #4FA97C !important;
 }
 .shop-screen .yf-featured-btn:disabled {
-  background: linear-gradient(180deg, #F5E6CD, #DFC6A2) !important;
-  border: 1.5px dashed #BD925C !important;
-  color: #7D5432 !important;
-  box-shadow: 0 2px 0 #AC814E !important;
+  background: linear-gradient(180deg, #DCD0F8 0%, #BAA8EE 100%) !important;
+  border: 0 !important;
+  color: #3F2D68 !important;
+  box-shadow: 0 3px 0 #8F7BCF !important;
 }
 
 .shop-screen .yf-shop-tabs {
   padding: 5px !important;
   gap: 5px !important;
-  border-radius: var(--radius-pill) !important;
-  background: linear-gradient(180deg, #744423 0%, #562E14 100%) !important;
-  border: 1.5px solid #401F0C !important;
-  box-shadow: inset 0 0 0 1px rgba(244, 198, 140, 0.45), 0 3px 0 #3C1D0B !important;
+  border-radius: 28px !important;
+  background: linear-gradient(180deg, #DCD0F8 0%, #BAA8EE 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 4px 0 #8F7BCF !important;
 }
 .shop-screen .yf-shop-tabs .shop-tab {
-  min-height: 44px !important;
-  border-radius: var(--radius-pill) !important;
+  min-height: 42px !important;
+  border-radius: 21px !important;
   background: transparent !important;
-  border: 1.5px solid transparent !important;
-  color: #F4D8B4 !important;
-  font-size: 12px !important;
-  font-weight: 900 !important;
+  border: 0 !important;
+  color: #3F2D68 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
 }
-.shop-screen .yf-shop-tabs .shop-tab .shop-tab-icon { color: inherit; display: inline-flex; align-items: center; }
 .shop-screen .yf-shop-tabs .shop-tab.is-active {
-  background: linear-gradient(180deg, #F66E8E 0%, #DE3B65 100%) !important;
-  border: 1.5px dashed #FFE7EE !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 3px 0 #9D1D42 !important;
+  background: linear-gradient(180deg, #FFDFEB 0%, #F7A3C0 100%) !important;
+  color: #4A1D3A !important;
+  box-shadow: 0 3px 0 #D9779C !important;
+  font-weight: 900 !important;
 }
 
 .shop-screen .yf-shop-grid {
-  gap: 10px !important;
-  padding-top: 10px !important;
+  gap: 20px 14px !important;
+  padding: 14px 2px 10px !important;
 }
 .shop-screen .yf-shop-card {
-  padding: 16px 12px 12px !important;
-  border-radius: 22px !important;
-  background-image:
-    repeating-linear-gradient(122deg, rgba(205, 165, 118, 0.08) 0 3px, transparent 3px 6px),
-    linear-gradient(180deg, #FFF8EA 0%, #F5E1C2 100%) !important;
-  border: 2px dashed #DF6582 !important;
-  box-shadow: 0 5px 0 #996534, 0 8px 14px rgba(32, 15, 5, 0.22) !important;
+  position: relative;
+  padding: 20px 12px 12px !important;
+  border-radius: 26px !important;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F3E9F6 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 5px 0 #CDBFE6, 0 10px 16px rgba(90, 60, 140, 0.2) !important;
   align-items: center;
   text-align: center;
 }
-.shop-screen .yf-shop-card.shop-lavender { border-color: #9C70DF !important; }
-.shop-screen .yf-shop-card.shop-mint { border-color: #E26582 !important; }
-.shop-screen .yf-shop-card.shop-blue { border-color: #4D9BE6 !important; }
+.shop-screen .yf-shop-card::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 22px;
+  border: 1.5px dashed rgba(120, 90, 170, 0.35);
+  pointer-events: none;
+}
 .shop-screen .yf-shop-card--wide {
   grid-column: 1 / -1;
   display: grid !important;
@@ -1968,118 +2185,177 @@
   column-gap: 12px;
   row-gap: 4px;
   text-align: left !important;
-  padding: 12px 14px !important;
+  padding: 14px 14px !important;
 }
-.shop-screen .yf-shop-card--wide .shop-item-top {
-  grid-column: 1;
-  grid-row: 1 / 3;
-}
-.shop-screen .yf-shop-card--wide .yf-shop-title-pill {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: start;
-}
-.shop-screen .yf-shop-card--wide p {
-  grid-column: 2;
-  grid-row: 2;
-}
-.shop-screen .yf-shop-card--wide .yf-shop-buy-btn {
-  grid-column: 3;
-  grid-row: 1 / 3;
-  width: auto !important;
-  min-width: 108px;
-  padding: 0 14px;
-}
-.shop-screen .yf-shop-card--wide .shop-owned {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-}
+.shop-screen .yf-shop-card--wide .shop-item-top { grid-column: 1; grid-row: 1 / 3; }
+.shop-screen .yf-shop-card--wide .yf-shop-title-pill { grid-column: 2; grid-row: 1; justify-self: start; }
+.shop-screen .yf-shop-card--wide p { grid-column: 2; grid-row: 2; }
+.shop-screen .yf-shop-card--wide .yf-shop-buy-btn { grid-column: 3; grid-row: 1 / 3; width: auto !important; min-width: 112px; padding: 0 14px; }
+.shop-screen .yf-shop-card--wide .shop-owned { position: absolute; top: 10px; right: 12px; }
 
 .shop-screen .yf-card-ribbon {
   left: 50%;
   right: auto;
   transform: translateX(-50%);
   top: -11px;
-  padding: 3px 12px;
-  font-size: 10px;
-  letter-spacing: 0.6px;
-  border: 1.5px solid #FFF8EE;
-  box-shadow: 0 2px 0 rgba(54, 26, 10, 0.35);
+  padding: 3px 13px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  border-radius: 14px !important;
+  background: #F58FB2 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
 }
-.shop-screen .yf-shop-card.shop-lavender .yf-card-ribbon {
-  background: linear-gradient(180deg, #9C72EC, #7245C9);
-}
-.shop-screen .yf-shop-card .shop-item-top {
-  width: 100%;
-  justify-content: center;
-  position: relative;
-}
+.shop-screen .yf-shop-card.shop-lavender .yf-card-ribbon { background: #A98BE8 !important; }
+.shop-screen .yf-shop-card .shop-item-top { width: 100%; justify-content: center; position: relative; }
 .shop-screen .yf-shop-card .shop-item-icon {
   width: 60px !important;
-  height: 56px !important;
+  height: 54px !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 .shop-screen .yf-shop-card .shop-item-icon svg {
-  width: 54px !important;
-  height: 54px !important;
-}
-.shop-screen .yf-shop-card--wide {
-  position: relative;
-}
-.shop-screen .yf-shop-card--wide .shop-item-top {
-  width: auto !important;
-  position: static !important;
-}
-.shop-screen .yf-shop-card--wide .shop-owned {
-  top: 10px !important;
-  right: 12px !important;
+  width: 52px !important;
+  height: 52px !important;
 }
 .shop-screen .yf-shop-card .shop-owned {
   position: absolute;
   top: -4px;
   right: 0;
-  padding: 2px 8px;
-  background: #6E3E1D !important;
-  border: 1px solid rgba(255, 232, 196, 0.55);
+  padding: 2px 9px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #DCD0F8 0%, #BAA8EE 100%) !important;
+  color: #3F2D68 !important;
+  box-shadow: 0 2px 0 #8F7BCF;
 }
 .shop-screen .yf-shop-title-pill {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #FFFDF7, #EFE0C6);
-  border: 1.5px dashed #CFA167;
-  color: #4D2812 !important;
-  font-size: 13px !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #3F2D68 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
 }
+.shop-screen .yf-shop-card p { color: #5B4890 !important; }
 .shop-screen .yf-shop-buy-btn {
   min-height: 44px !important;
-  border-radius: var(--radius-pill) !important;
-  border: 1.5px dashed #E8FFCA !important;
-  background: linear-gradient(180deg, #5BBF2E 0%, #2C7F11 100%) !important;
-  box-shadow: 0 4px 0 #1A5207 !important;
-  font-size: 13px !important;
-  font-weight: 1000 !important;
+  border-radius: 22px !important;
+  border: 1.5px dashed rgba(255, 255, 255, 0.85) !important;
+  background: linear-gradient(180deg, #C4F5D8 0%, #7FD6A6 100%) !important;
+  color: #15523A !important;
+  box-shadow: 0 4px 0 #4FA97C !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
 }
 .shop-screen .yf-shop-buy-btn:disabled {
-  background: linear-gradient(180deg, #DEC9AC, #C4AA85) !important;
-  border: 1.5px dashed #F8EDDA !important;
-  color: #6B4A2D !important;
-  box-shadow: 0 3px 0 #957957 !important;
+  background: linear-gradient(180deg, #EDE6F7, #D5C8EC) !important;
+  color: #7D6BA5 !important;
+  box-shadow: 0 3px 0 #B3A2D4 !important;
 }
 .shop-screen .yf-bag-strip {
-  padding: 8px 14px !important;
-  border-radius: var(--radius-pill) !important;
-  background: linear-gradient(180deg, #744423 0%, #562E14 100%) !important;
-  border: 1.5px dashed rgba(244, 198, 140, 0.58) !important;
-  box-shadow: 0 3px 0 #3C1D0B !important;
-  font-size: 12px !important;
+  padding: 10px 14px !important;
+  border-radius: 28px !important;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F3E9F6 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 4px 0 #CDBFE6, 0 8px 14px rgba(90, 60, 140, 0.18) !important;
+  color: #3F2D68 !important;
+  font-size: 14px !important;
+}
+.shop-screen .yf-bag-strip span { color: #3F2D68 !important; }
+
+/* Daily Reward screen card */
+.subpage--daily .yf-sub-card {
+  position: relative;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F3E9F6 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 34px !important;
+  box-shadow: 0 5px 0 #CDBFE6, 0 10px 18px rgba(90, 60, 140, 0.22) !important;
+  padding: 20px 18px !important;
+}
+.subpage--daily .yf-sub-card::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 28px;
+  border: 2px dashed rgba(120, 90, 170, 0.35);
+  pointer-events: none;
+}
+.subpage--daily .yf-sub-card > .sub-cta { display: none !important; }
+.subpage--daily .subpage-footer { display: none !important; }
+.yr-daily-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+.yr-daily-gift {
+  width: 112px !important;
+  height: 112px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(180deg, #FFDFEB 0%, #F7A3C0 100%) !important;
+  color: #4A1D3A !important;
+  box-shadow: 0 5px 0 #D9779C !important;
+  display: grid !important;
+  place-items: center !important;
+}
+.yr-daily-card h2 {
+  margin: 0;
+  color: #3F2D68 !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+}
+.yr-daily-card p {
+  margin: 0;
+  color: #5B4890 !important;
+  font-size: 14px !important;
+}
+.yr-daily-card .reward-claim {
+  min-width: 224px;
+  min-height: 54px;
+  border-radius: 29px !important;
+  background: linear-gradient(180deg, #C4F5D8 0%, #7FD6A6 100%) !important;
+  color: #15523A !important;
+  box-shadow: 0 4px 0 #4FA97C !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em;
+}
+.yr-daily-card .reward-claim.is-claimed {
+  background: linear-gradient(180deg, #DCD0F8 0%, #BAA8EE 100%) !important;
+  color: #3F2D68 !important;
+  box-shadow: 0 4px 0 #8F7BCF !important;
+}
+.yr-daily-back {
+  width: 100%;
+  min-height: 64px;
+  margin-top: 8px;
+  border-radius: 38px;
+  border: 2px dashed rgba(255, 255, 255, 0.88);
+  background: linear-gradient(180deg, #C4F5D8 0%, #7FD6A6 100%);
+  box-shadow: 0 5px 0 #4FA97C, 0 10px 16px rgba(60, 120, 100, 0.26);
+  color: #15523A;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-/* Cream-blush stitched Bottom Dock (zero V-stripes) */
-.home-screen .yf-dock {
+/* Shared Cream-blush Bottom Dock across Home, Levels, Shop, Daily */
+.home-screen .yf-dock,
+.levels-screen .yf-dock,
+.shop-screen .yf-dock,
+.subpage--daily .yf-dock {
   position: relative;
   z-index: 7;
   width: calc(100% + 4px) !important;
@@ -2093,42 +2369,22 @@
     0 5px 0 #CDBFE6,
     0 10px 18px rgba(90, 60, 140, 0.24) !important;
 }
-.home-screen .yf-dock-tab {
+.home-screen .yf-dock-tab,
+.levels-screen .yf-dock-tab,
+.shop-screen .yf-dock-tab,
+.subpage--daily .yf-dock-tab {
   min-height: 48px !important;
   border-radius: 18px !important;
   color: #3F2D68 !important;
 }
-.home-screen .yf-dock-tab.is-active {
+.home-screen .yf-dock-tab.is-active,
+.levels-screen .yf-dock-tab.is-active,
+.shop-screen .yf-dock-tab.is-active,
+.subpage--daily .yf-dock-tab.is-active {
   background: linear-gradient(180deg, #FFDFEB 0%, #F7A3C0 100%) !important;
   border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
   color: #4A1D3A !important;
   box-shadow: 0 3px 0 #D9779C, inset 0 1.5px 0 rgba(255, 255, 255, 0.6) !important;
-}
-
-.shop-screen .yf-dock {
-  position: relative;
-  z-index: 7;
-  width: calc(100% + 4px) !important;
-  margin: 0 -2px 2px !important;
-  padding: 6px 8px max(7px, env(safe-area-inset-bottom)) !important;
-  border-radius: 24px !important;
-  background: linear-gradient(180deg, #FFF7E7 0%, #F2DEC0 100%) !important;
-  border: 2px solid #D3A369 !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
-    0 -2px 10px rgba(42, 20, 7, 0.18),
-    0 4px 0 #8F5D2F !important;
-}
-.shop-screen .yf-dock-tab {
-  min-height: 48px !important;
-  border-radius: 17px !important;
-  color: #6A3C1E !important;
-}
-.shop-screen .yf-dock-tab.is-active {
-  background: linear-gradient(180deg, #FFD34E 0%, #EE9818 100%) !important;
-  border: 2px dashed #8F5213 !important;
-  color: #4A240B !important;
-  box-shadow: 0 3px 0 #B66B11, inset 0 1.5px 0 rgba(255, 255, 255, 0.6) !important;
 }
 
 .ui-unravelled-banner {
