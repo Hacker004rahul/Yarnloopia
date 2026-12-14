@@ -304,24 +304,27 @@ function GardenScene({ compact }: { compact: boolean }) {
   useDisposable(knitTex)
 
   const materials = useMemo(() => ({
-    cap: makeWoolMat('#ee6e82', knitTex, 7, 3, 0.085),
-    capFuzz: makeFuzzMat('#ff9fb0', fuzzTex, 0.34),
-    capSmall: makeWoolMat('#76cf9b', knitTex, 5, 3, 0.075),
-    capSmallFuzz: makeFuzzMat('#a6e6bf', fuzzTex, 0.34),
-    stem: makeWoolMat('#f6e8cb', knitTex, 5, 7, 0.07),
-    spot: makeWoolMat('#fffcf2', knitTex, 2, 2, 0.04),
-    sage: makeWoolMat('#72bc66', knitTex, 8, 4, 0.082),
-    mint: makeWoolMat('#7dce8f', knitTex, 4, 3, 0.072),
-    petal: makeWoolMat('#b192e6', knitTex, 4, 3, 0.072),
-    butter: makeWoolMat('#ffcf54', knitTex, 3, 2, 0.065),
-    yarnCore: makeWoolMat('#d6556e', twistTex, 8, 2, 0.08),
-    yarnStrand: makeWoolMat('#eb6b82', twistTex, 14, 2, 0.095),
-    yarnFuzz: makeFuzzMat('#ff94a8', fuzzTex, 0.38),
-    goldStrand: makeWoolMat('#ffc84b', twistTex, 12, 2, 0.085),
-    goldCore: makeWoolMat('#e6a929', twistTex, 8, 2, 0.07),
-    pedestal: makeWoolMat('#f5e4c2', knitTex, 10, 2, 0.065),
-    braidRim: makeWoolMat('#ecd2a4', twistTex, 22, 2, 0.085),
-    blush: makeWoolMat('#e2b88c', knitTex, 8, 2, 0.055),
+    cap: makeWoolMat('#f598ba', knitTex, 7, 3, 0.068),
+    capFuzz: makeFuzzMat('#ffd4e3', fuzzTex, 0.3),
+    capSmall: makeWoolMat('#92cbf0', knitTex, 5, 3, 0.062),
+    capSmallFuzz: makeFuzzMat('#d2ecfc', fuzzTex, 0.28),
+    capMini: makeWoolMat('#c3aff4', knitTex, 4, 2, 0.056),
+    capMiniFuzz: makeFuzzMat('#ebe2ff', fuzzTex, 0.28),
+    stem: makeWoolMat('#faf1df', knitTex, 5, 7, 0.058),
+    spot: makeWoolMat('#fffcf4', knitTex, 2, 2, 0.032),
+    sage: makeWoolMat('#93dcab', knitTex, 8, 4, 0.068),
+    mint: makeWoolMat('#7cc894', knitTex, 4, 3, 0.06),
+    petal: makeWoolMat('#ffb392', knitTex, 4, 3, 0.06),
+    petalPink: makeWoolMat('#ff9db8', knitTex, 4, 3, 0.06),
+    butter: makeWoolMat('#ffe28e', knitTex, 3, 2, 0.055),
+    yarnCore: makeWoolMat('#ec8868', twistTex, 8, 2, 0.068),
+    yarnStrand: makeWoolMat('#ffac8d', twistTex, 14, 2, 0.08),
+    yarnFuzz: makeFuzzMat('#ffd4c4', fuzzTex, 0.32),
+    goldStrand: makeWoolMat('#ffe28e', twistTex, 12, 2, 0.072),
+    goldCore: makeWoolMat('#eeb84e', twistTex, 8, 2, 0.06),
+    pedestal: makeWoolMat('#faf2e3', knitTex, 10, 2, 0.052),
+    braidRim: makeWoolMat('#f0e2c9', twistTex, 22, 2, 0.07),
+    blush: makeWoolMat('#e6d5bc', knitTex, 8, 2, 0.045),
   }), [knitTex, twistTex, fuzzTex])
 
   useEffect(() => () => {
@@ -388,11 +391,11 @@ function GardenScene({ compact }: { compact: boolean }) {
         flowerCenterMat={materials.butter}
       />
       <KnittedMushroom
-        position={[0.52, -0.94, 0.6]}
-        stemHeight={1.28}
-        stemRadius={0.18}
-        capRadius={0.48}
-        capHeight={0.27}
+        position={[0.72, -0.94, 0.34]}
+        stemHeight={1.48}
+        stemRadius={0.19}
+        capRadius={0.54}
+        capHeight={0.3}
         capMaterial={materials.capSmall}
         capFuzzMaterial={materials.capSmallFuzz}
         stemMaterial={materials.stem}
@@ -400,10 +403,23 @@ function GardenScene({ compact }: { compact: boolean }) {
         spotGeometry={spotGeometry}
         spin={2.1}
       />
+      <KnittedMushroom
+        position={[-1.08, -0.98, 0.14]}
+        stemHeight={1.06}
+        stemRadius={0.13}
+        capRadius={0.38}
+        capHeight={0.21}
+        capMaterial={materials.capMini}
+        capFuzzMaterial={materials.capMiniFuzz}
+        stemMaterial={materials.stem}
+        spotMaterial={materials.spot}
+        spotGeometry={spotGeometry}
+        spin={3.6}
+      />
       <KnittedFlower
-        position={[1.02, -1.0, -0.12]}
-        stemHeight={2.16}
-        petalMaterial={materials.petal}
+        position={[0.98, -1.0, -0.32]}
+        stemHeight={2.05}
+        petalMaterial={materials.petalPink}
         centerMaterial={materials.butter}
         stemMaterial={materials.mint}
         leafMaterial={materials.sage}

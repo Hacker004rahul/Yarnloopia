@@ -300,10 +300,10 @@ function Menu({ go }: { go: (s: Screen) => void }) {
       </div>
 
       <span className="yf-corner-yarn yf-corner-yarn--left" aria-hidden="true">
-        <WoundWoolBall light="#C4A8F8" mid="#916AE0" dark="#5B35A6" size={88} />
+        <WoundWoolBall light="#F1E9FF" mid="#C9B6F5" dark="#9A82DC" size={88} />
       </span>
       <span className="yf-corner-yarn yf-corner-yarn--right" aria-hidden="true">
-        <WoundWoolBall light="#FFE073" mid="#F7BA32" dark="#B6760A" size={88} flip />
+        <WoundWoolBall light="#FFF8D6" mid="#FFE28E" dark="#EEB84E" size={88} flip />
       </span>
 
       <div className="yf-level-stack" aria-label="Upcoming level stack">
@@ -866,6 +866,16 @@ function AdPlayerModal({
     return () => window.clearInterval(timer)
   }, [open])
 
+  useEffect(() => {
+    if (!open || secondsLeft > 0) return
+    const autoDone = window.setTimeout(() => {
+      if (completedRef.current) return
+      completedRef.current = true
+      onComplete()
+    }, 350)
+    return () => window.clearTimeout(autoDone)
+  }, [open, secondsLeft, onComplete])
+
   if (!open) return null
   const pct = Math.min(100, Math.round(((3 - secondsLeft) / 3) * 100))
 
@@ -948,8 +958,7 @@ function RescueModals({ onShop }: { onShop: () => void }) {
               </button>
               <button
                 type="button"
-                className="ui-candy-btn ui-candy-btn--lavender"
-                disabled={!affordableBox}
+                className={`ui-candy-btn ui-candy-btn--lavender ${!affordableBox ? 'is-insufficient' : ''}`}
                 onClick={() => rescueWithBox()}
               >
                 <Gift size={19}/>

@@ -1113,19 +1113,11 @@ export const useGameStore = create<GameStore>()(persist((set, get) => ({
   continueWithAd: () => {
     const state = get()
     if (state.collectionStatus === 'won') return false
-    if (state.collectionStatus === 'failed') {
-      const safeMistakes = Math.max(0, state.levelDefinition.completionRules.failureMistakes - 3)
-      set({
-        collectionStatus: 'playing',
-        recoveryOpen: false,
-        mistakes: Math.min(state.mistakes, safeMistakes),
-        collectionError: 'Continued with +3 extra tries!',
-        collectionErrorKey: state.collectionErrorKey + 1,
-      })
-      return true
-    }
-    if (state.recoveryOpen) {
-      let temporarySlots = state.temporarySlots.map(slot => [...slot])
+    const shouldClearFullSlots = areTemporarySlotsFull(state.temporarySlots)
+    const safeMistakes = Math.max(0, state.levelDefinition.completionRules.failureMistakes - 3)
+    const nextMistakes = Math.min(state.mistakes, safeMistakes)
+    if (state.recoveryOpen || (state.collectionStatus === 'failed' && shouldClearFullSlots)) {
+      const temporarySlots = state.temporarySlots.map(slot => [...slot])
       let bonusSlots = state.bonusSlots
       if (temporarySlots.length < MAX_TEMPORARY_SLOTS) {
         temporarySlots.push([])
@@ -1133,9 +1125,12 @@ export const useGameStore = create<GameStore>()(persist((set, get) => ({
         set({
           bonusSlots,
           temporarySlots,
+          mistakes: nextMistakes,
           recoveryOpen: false,
           collectionStatus: 'playing',
-          collectionError: 'Ad reward: +1 waiting hole unlocked!',
+          collectionError: state.collectionStatus === 'failed'
+            ? 'Ad reward: +3 tries & +1 waiting hole unlocked!'
+            : 'Ad reward: +1 waiting hole unlocked!',
           collectionErrorKey: state.collectionErrorKey + 1,
         })
         return true
@@ -1166,9 +1161,20 @@ export const useGameStore = create<GameStore>()(persist((set, get) => ({
         unravelledStrands,
         availableStrands: [...new Set([...state.availableStrands, ...returned])],
         selectedTemporarySlot: null,
+        mistakes: nextMistakes,
         recoveryOpen: false,
         collectionStatus: 'playing',
-        collectionError: 'Ad reward: Waiting space cleared!',
+        collectionError: 'Ad reward: Continued with waiting space cleared!',
+        collectionErrorKey: state.collectionErrorKey + 1,
+      })
+      return true
+    }
+    if (state.collectionStatus === 'failed') {
+      set({
+        collectionStatus: 'playing',
+        recoveryOpen: false,
+        mistakes: nextMistakes,
+        collectionError: 'Continued with +3 extra tries!',
         collectionErrorKey: state.collectionErrorKey + 1,
       })
       return true
@@ -1188,7 +1194,6 @@ export const useGameStore = create<GameStore>()(persist((set, get) => ({
       return false
     }
     const safeMistakes = Math.min(state.mistakes, Math.max(0, state.levelDefinition.completionRules.failureMistakes - 3))
-    // Try transferring waiting strands using a matching queued box (or promote one matching waiting color cleanly)
     let boxState: BoxState = {
       collectionBoxes: { ...state.collectionBoxes },
       activeBoxIds: [...state.activeBoxIds],
@@ -1198,17 +1203,21 @@ export const useGameStore = create<GameStore>()(persist((set, get) => ({
     const waitingStrands = state.temporarySlots.flat()
       .map(id => state.yarnStrands.find(item => item.id === id))
       .filter((s): s is YarnStrandDefinition => Boolean(s))
-    if (waitingStrands.length) {
-      const targetColor = waitingStrands[0].color
+    // Match any waiting strand color in queued boxes first, else promote the next queued box cleanly
+    let promoted = false
+    for (const waiting of waitingStrands) {
       const queuedIdx = boxState.queuedBoxIds.findIndex(id => {
         const b = boxState.collectionBoxes[id]
-        return b && b.color === targetColor && b.strandIds.length < b.target
+        return b && b.color === waiting.color && b.strandIds.length < b.target
       })
       if (queuedIdx >= 0) {
         const promotedId = boxState.queuedBoxIds.splice(queuedIdx, 1)[0]
         boxState.activeBoxIds = [...boxState.activeBoxIds, promotedId]
+        promoted = true
+        break
       }
-    } else if (boxState.queuedBoxIds.length && boxState.activeBoxIds.length <= ACTIVE_BOX_LIMIT) {
+    }
+    if (!promoted && boxState.queuedBoxIds.length) {
       const promotedId = boxState.queuedBoxIds.shift()!
       boxState.activeBoxIds = [...boxState.activeBoxIds, promotedId]
     }
@@ -1216,6 +1225,35 @@ export const useGameStore = create<GameStore>()(persist((set, get) => ({
       state.temporarySlots, state.yarnStrands, state.strandStates, state.collectedStrands, state.remainingObjectives,
       boxState, state.pullDestinations, state.specialYarnStates,
     )
+    let nextTemporarySlots = transfers.temporarySlots
+    let nextStrandStates = transfers.strandStates
+    let nextUnravelled = state.unravelledStrands
+    let nextAvailable = state.availableStrands
+    let nextBonusSlots = state.bonusSlots
+    // Guarantee playable room if slots are still full (e.g. queue empty or waiting strands differ from queued box)
+    if (areTemporarySlotsFull(nextTemporarySlots)) {
+      if (nextTemporarySlots.length < MAX_TEMPORARY_SLOTS) {
+        nextTemporarySlots = [...nextTemporarySlots, []]
+        nextBonusSlots += 1
+      } else {
+        const returned = nextTemporarySlots[0] ?? []
+        nextTemporarySlots = [[], ...nextTemporarySlots.slice(1)]
+        const returnedSet = new Set(returned)
+        nextUnravelled = state.unravelledStrands.filter(id => !returnedSet.has(id))
+        nextStrandStates = { ...nextStrandStates }
+        for (const id of returned) {
+          nextStrandStates[id] = { ...nextStrandStates[id], unravelState: 'idle', collectionState: 'available' }
+        }
+        for (const candidate of state.yarnStrands) {
+          const progress = nextStrandStates[candidate.id]
+          if (progress.collectionState === 'available') {
+            const accessible = candidate.connectionIds.every(id => nextUnravelled.includes(id))
+            nextStrandStates[candidate.id] = { ...progress, accessibilityState: accessible ? 'accessible' : 'blocked' }
+          }
+        }
+        nextAvailable = [...new Set([...state.availableStrands, ...returned])]
+      }
+    }
     const waitingTransferUpdate = transfers.transfers
       ? getWaitingTransferUpdate(state, transfers.transferPaths)
       : { waitingYarnTransfers: state.waitingYarnTransfers, waitingYarnTransferKey: state.waitingYarnTransferKey }
@@ -1230,8 +1268,11 @@ export const useGameStore = create<GameStore>()(persist((set, get) => ({
       ...completed,
       ...nextBoxes,
       coins: state.coins - cost + (transfers.transfers ? transfers.bonusCoins : 0),
-      temporarySlots: transfers.temporarySlots,
-      strandStates: transfers.strandStates,
+      bonusSlots: nextBonusSlots,
+      temporarySlots: nextTemporarySlots,
+      strandStates: nextStrandStates,
+      unravelledStrands: nextUnravelled,
+      availableStrands: nextAvailable,
       specialYarnStates: transfers.specialYarnStates,
       collectedStrands: transfers.collectedStrands,
       remainingObjectives: transfers.remainingObjectives,

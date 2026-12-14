@@ -1693,14 +1693,13 @@
    YARN FEVER! CASUAL MOBILE UI/UX OVERRIDES (HOME / TRAIL / SHOP / HUD)
    ========================================================================== */
 
-/* Warm knitted chestnut-caramel V-stitch backdrop for casual mobile screens */
+/* Soft pastel woven craft backdrop for casual mobile screens (zero V-stripes) */
 .app-shell:has(.yf-mobile-shell){
   display:flex!important;align-items:center!important;justify-content:center!important;
   background:
-    radial-gradient(circle at 50% 22%, rgba(255, 224, 178, 0.28) 0%, transparent 56%),
-    radial-gradient(ellipse at 50% 100%, rgba(74, 34, 14, 0.55) 0%, transparent 62%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='36' viewBox='0 0 44 36'%3E%3Crect width='44' height='36' fill='%238c522c'/%3E%3Cg fill='none' stroke-linecap='round' stroke-width='4.5'%3E%3Cpath d='M4 2 L14 16 L24 2' stroke='%239b5d35'/%3E%3Cpath d='M26 2 L36 16 L46 2' stroke='%239b5d35'/%3E%3Cpath d='M4 20 L14 34 L24 20' stroke='%239b5d35'/%3E%3Cpath d='M26 20 L36 34 L46 20' stroke='%239b5d35'/%3E%3Cpath d='M4 2 L14 16 L24 2' stroke='%23784221' stroke-width='1.5'/%3E%3Cpath d='M26 2 L36 16 L46 2' stroke='%23784221' stroke-width='1.5'/%3E%3Cpath d='M4 20 L14 34 L24 20' stroke='%23784221' stroke-width='1.5'/%3E%3Cpath d='M26 20 L36 34 L46 20' stroke='%23784221' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: auto, auto, 44px 36px;
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.25) 0 3px, rgba(150, 130, 200, 0.045) 3px 6px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 3px, rgba(150, 130, 200, 0.045) 3px 6px),
+    radial-gradient(ellipse at 50% 34%, #FFF4F8 0%, #E7DBF9 56%, #CCE3F2 100%);
 }
 .app-shell:has(.yf-mobile-shell) .ambient{opacity:.22;filter:blur(70px)}
 

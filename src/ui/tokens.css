@@ -1208,7 +1208,9 @@
   pointer-events: none;
 }
 .ui-candy-btn:active:not(:disabled) { transform: translateY(3px) scale(0.98); }
-.ui-candy-btn:disabled { opacity: 0.54; cursor: not-allowed; }
+.ui-candy-btn:disabled,
+.ui-candy-btn.is-insufficient { opacity: 0.72; }
+.ui-candy-btn:disabled { cursor: not-allowed; }
 .ui-candy-btn--mint {
   background-image:
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.12) 0 8px, transparent 8px 16px),
@@ -1311,26 +1313,37 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * Step 4 — Toasted Knitted-Felt Craft Studio Theme for Home & Yarn Shop
- * Matches user-approved stitched wool/leather aesthetics cleanly.
+ * Step 4 — Clean Pastel Craft Studio Home & Warm Craft Shop (Zero V-Stripes!)
+ * Implements Yarnloopia Home Redesign pastel hierarchy with interactive 3D hero.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-.home-screen.yf-mobile-shell,
-.shop-screen.yf-mobile-shell {
-  background-color: #9C6A42 !important;
+.home-screen.yf-mobile-shell {
+  background-color: #EADFFB !important;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='18' viewBox='0 0 20 18'%3E%3Cpath d='M3 1c1 5 2 10 7 15M17 1c-1 5-2 10-7 15' fill='none' stroke='%23FFE8C8' stroke-opacity='0.065' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M1 1c1 5 2 10 7 15M19 1c-1 5-2 10-7 15' fill='none' stroke='%233A1C09' stroke-opacity='0.075' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 32% 24%, rgba(255, 224, 182, 0.22) 0%, transparent 56%),
-    radial-gradient(ellipse at 50% 42%, #AE784D 0%, #98653D 60%, #7C4F2C 100%) !important;
-  border: 5px solid #D9A773 !important;
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.34) 0 3px, rgba(150, 130, 200, 0.055) 3px 6px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 3px, rgba(150, 130, 200, 0.055) 3px 6px),
+    radial-gradient(ellipse at 50% 34%, #FFF4F8 0%, #EADFFB 56%, #CFE6F4 100%) !important;
+  border: 4px solid #F7F1FF !important;
   box-shadow:
-    inset 0 0 0 2px #6D3F1E,
-    inset 0 0 22px rgba(42, 18, 5, 0.28),
-    0 20px 50px rgba(42, 20, 7, 0.45) !important;
+    inset 0 0 0 1.5px rgba(143, 123, 207, 0.25),
+    0 20px 50px rgba(74, 46, 120, 0.26) !important;
   overflow: hidden !important;
 }
 
-/* Top bar leather & knitted stitched pills */
+.shop-screen.yf-mobile-shell {
+  background-color: #A47249 !important;
+  background-image:
+    radial-gradient(ellipse at 32% 24%, rgba(255, 224, 182, 0.24) 0%, transparent 56%),
+    radial-gradient(ellipse at 50% 42%, #B58155 0%, #9B683F 62%, #7D4F2B 100%) !important;
+  border: 5px solid #D9A773 !important;
+  box-shadow:
+    inset 0 0 0 2px #6D3F1E,
+    inset 0 0 22px rgba(42, 18, 5, 0.24),
+    0 20px 50px rgba(42, 20, 7, 0.42) !important;
+  overflow: hidden !important;
+}
+
+/* Top bar pills */
 .home-screen .yf-mobile-topbar,
 .shop-screen .yf-mobile-topbar {
   position: relative;
@@ -1338,7 +1351,15 @@
   gap: 6px;
 }
 
-.home-screen .yf-gear-btn,
+.home-screen .yf-gear-btn {
+  min-width: 46px !important;
+  min-height: 46px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 28%, #FFE9DC, #FFB8A0 70%, #F09378) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.88) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 0 #D9745C, 0 8px 14px rgba(90, 60, 140, 0.24) !important;
+}
 .shop-screen .yf-gear-btn {
   min-width: 44px !important;
   min-height: 44px !important;
@@ -1355,7 +1376,39 @@
 }
 
 .home-screen .yf-star-pill,
-.home-screen .yf-dark-coin-pill,
+.home-screen .yf-dark-coin-pill {
+  position: relative;
+  min-height: 42px;
+  padding: 4px 8px 4px 6px !important;
+  border-radius: var(--radius-pill) !important;
+  background: linear-gradient(180deg, #DCD0F8 0%, #BAA8EE 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 4px 0 #8F7BCF, 0 8px 14px rgba(90, 60, 140, 0.22) !important;
+  color: #3F2D68 !important;
+}
+.home-screen .yf-star-pill small {
+  color: #5B4890 !important;
+}
+.home-screen .yf-star-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF8D6 0%, #FFE28E 55%, #EEB84E 100%);
+  color: #FFFDF5;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1.5px 0 #C9902A;
+}
+.home-screen .yf-coin-add {
+  min-width: 30px !important;
+  min-height: 30px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(180deg, #B9F0CF 0%, #7FD6A6 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.8) !important;
+  color: #15523A !important;
+  box-shadow: 0 2px 0 #4FA97C !important;
+}
+
 .shop-screen .yf-dark-coin-pill {
   position: relative;
   min-height: 40px;
@@ -1369,17 +1422,6 @@
     0 6px 10px rgba(32, 15, 5, 0.28) !important;
   color: #FFF9EE !important;
 }
-.home-screen .yf-star-badge {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #FFE685, #F5A623);
-  color: #FFFDF8;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 1.5px 0 #9A6010;
-}
-.home-screen .yf-coin-add,
 .shop-screen .yf-coin-add {
   min-width: 26px !important;
   min-height: 26px !important;
@@ -1389,7 +1431,7 @@
   box-shadow: 0 2px 0 #1C7212 !important;
 }
 
-/* Home side tiles (DAILY pink + Logo + MAGIC lavender) */
+/* Home side badges + pastel cream YARNLOOPIA plaque */
 .home-screen .yf-side-rails {
   position: relative !important;
   top: auto !important;
@@ -1404,24 +1446,56 @@
   pointer-events: auto;
 }
 .home-screen .yf-side-badge {
-  min-width: 54px;
-  min-height: 54px;
-  padding: 6px 4px !important;
+  min-width: 52px;
+  min-height: 50px;
+  padding: 5px 4px !important;
   border-radius: 17px !important;
-  border: 2px dashed rgba(255, 240, 218, 0.88) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.85) !important;
   font-weight: 1000 !important;
 }
 .home-screen .yf-side-daily {
-  background: linear-gradient(180deg, #FF5D89 0%, #DA2D5C 100%) !important;
-  box-shadow: 0 4px 0 #94173B, 0 6px 12px rgba(42, 20, 7, 0.3) !important;
+  background: linear-gradient(180deg, #FFDFEB 0%, #F7A3C0 100%) !important;
+  color: #4A1D3A !important;
+  box-shadow: 0 4px 0 #D9779C, 0 6px 12px rgba(90, 60, 140, 0.2) !important;
 }
 .home-screen .yf-side-tools {
-  background: linear-gradient(180deg, #9A78F0 0%, #6D46C8 100%) !important;
-  box-shadow: 0 4px 0 #482894, 0 6px 12px rgba(42, 20, 7, 0.3) !important;
+  background: linear-gradient(180deg, #E2D6FC 0%, #BAA8EE 100%) !important;
+  color: #3F2D68 !important;
+  box-shadow: 0 4px 0 #8F7BCF, 0 6px 12px rgba(90, 60, 140, 0.2) !important;
 }
 
-/* Stitched cream YARNLOOPIA plaque & Shop YARN SHOP plaque */
-.home-screen .yf-home-logo .brand-small,
+.home-screen .yf-home-logo .brand-small {
+  padding: 6px 15px 6px 10px !important;
+  min-height: 44px;
+  border-radius: var(--radius-pill) !important;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F6ECF4 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 4px 0 #CDBFE6, 0 8px 14px rgba(90, 60, 140, 0.22) !important;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.home-screen .yf-home-logo .brand-small::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: var(--radius-pill);
+  border: 1.5px dashed rgba(120, 90, 170, 0.35);
+  pointer-events: none;
+}
+.home-screen .yf-home-logo .brand-word {
+  font-size: 16px !important;
+  font-weight: 1000 !important;
+  color: #3F2D68 !important;
+  text-shadow: none !important;
+  letter-spacing: 0.5px;
+}
+.home-screen .yf-home-logo .brand-word span {
+  font-style: normal;
+  color: #E0568C !important;
+}
+
 .shop-screen .yf-shop-plaque {
   padding: 6px 16px 6px 10px !important;
   min-height: 42px;
@@ -1437,7 +1511,6 @@
   align-items: center;
   gap: 8px;
 }
-.home-screen .yf-home-logo .brand-small::after,
 .shop-screen .yf-shop-plaque::after {
   content: '';
   position: absolute;
@@ -1446,7 +1519,6 @@
   border: 1.5px dashed #DDA34B;
   pointer-events: none;
 }
-.home-screen .yf-home-logo .brand-word,
 .shop-screen .yf-shop-plaque span {
   font-size: 16px !important;
   font-weight: 1000 !important;
@@ -1454,49 +1526,69 @@
   text-shadow: none !important;
   letter-spacing: 0.4px;
 }
-.home-screen .yf-home-logo .brand-word span,
 .shop-screen .yf-shop-plaque em {
   font-style: normal;
   color: #E24869 !important;
 }
 
-/* Home Diorama Wool Hoop + Felt Flowers + Braided Plinth */
+/* Home Diorama: Pastel Pink Embroidery Hoop + Soft Cream Backing + Plinth */
 .home-screen .yf-home-diorama {
   position: relative;
-  max-height: 210px !important;
+  max-height: 204px !important;
 }
 .yf-wool-hoop {
   position: absolute;
-  width: min(214px, 56vw);
-  height: min(214px, 56vw);
+  width: min(214px, 55vw);
+  height: min(214px, 55vw);
   border-radius: 50%;
-  border: 5px solid #EBD0A4;
+  background: radial-gradient(circle at 50% 42%, #FFFDFB 0%, #FDF3EE 74%, #EFE1EB 100%);
+  border: 10px solid #F6B2CB;
   box-shadow:
-    inset 0 2px 6px rgba(66, 36, 15, 0.22),
-    0 4px 10px rgba(54, 26, 10, 0.25);
+    inset 0 0 0 2px rgba(255, 255, 255, 0.68),
+    inset 0 4px 12px rgba(90, 44, 110, 0.12),
+    0 10px 18px rgba(90, 60, 140, 0.24);
   pointer-events: none;
   z-index: 0;
+}
+.yf-wool-hoop::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 18px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #E4D9C6 0%, #FFFDF7 55%, #D2C5AC 100%);
+  box-shadow: 0 2px 4px rgba(90, 60, 140, 0.25);
+}
+.yf-wool-hoop::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.72);
+  pointer-events: none;
 }
 .yf-hoop-flower {
   position: absolute;
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 2px 3px rgba(54, 26, 10, 0.3));
+  filter: drop-shadow(0 2px 3px rgba(90, 60, 140, 0.24));
 }
-.yf-hoop-flower--left { left: -14px; top: 34%; }
-.yf-hoop-flower--right { right: -14px; top: 52%; }
+.yf-hoop-flower--left { left: -16px; top: 34%; }
+.yf-hoop-flower--right { right: -16px; top: 52%; }
 .yf-wool-plinth {
   position: absolute;
   bottom: 4px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(204px, 54vw);
-  height: 22px;
+  width: min(198px, 52vw);
+  height: 20px;
   border-radius: 50%;
-  background:
-    repeating-linear-gradient(125deg, #FFF7E4 0 6px, #E3C291 6px 12px);
-  border: 2px solid #BA8751;
-  box-shadow: 0 5px 0 #7E5128, 0 10px 16px rgba(34, 16, 6, 0.32);
+  background: linear-gradient(180deg, #FBF4E6 0%, #E7DCC8 100%);
+  border: 2px solid #D2C5AC;
+  box-shadow: 0 4px 0 #BFB096, 0 10px 16px rgba(75, 47, 99, 0.22);
   pointer-events: none;
   z-index: 0;
 }
@@ -1505,76 +1597,75 @@
   z-index: 2;
 }
 
-/* Corner 3D wound wool balls on Home */
+/* Pastel Side Wool Balls on Home */
 .yf-corner-yarn {
   position: absolute;
   bottom: 58px;
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 8px 14px rgba(32, 14, 5, 0.42));
+  filter: drop-shadow(0 8px 12px rgba(90, 60, 140, 0.26));
 }
 .yf-corner-yarn--left { left: -24px; transform: rotate(-10deg); }
 .yf-corner-yarn--right { right: -22px; transform: rotate(12deg); }
 
-/* Home Level Stack (knitted lavender boss, stitched cream wool, deep forest green active!) */
+/* Home Level Stack (clean plush pills without V-stripes) */
 .home-screen .yf-level-stack {
   gap: 5px;
   z-index: 5;
 }
 .home-screen .yf-level-stack::before {
-  background: linear-gradient(180deg, #9C79E6, #49A823) !important;
+  width: 0 !important;
+  background: transparent !important;
+  border-left: 3px dashed rgba(150, 130, 210, 0.55) !important;
 }
 .home-screen .yf-stack-tile {
-  min-width: 90px;
-  height: 31px;
+  min-width: 96px;
+  height: 30px;
   border-radius: var(--radius-pill) !important;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Cpath d='M2 1c1 4 2 8 6 12M14 1c-1 4-2 8-6 12' fill='none' stroke='%239B6B3B' stroke-opacity='0.09' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #FFF7E8 0%, #EAD0A7 100%) !important;
-  border: 1.5px dashed #BA8447 !important;
-  color: #5C3318 !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.78), 0 3.5px 0 #956537, 0 5px 10px rgba(36, 17, 5, 0.24) !important;
-  font-size: 14px;
-  font-weight: 1000;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F1E6F3 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  color: #3F2D68 !important;
+  text-shadow: none !important;
+  box-shadow: 0 3px 0 #CDBFE6, 0 5px 10px rgba(90, 60, 140, 0.16) !important;
+  font-size: 15px;
+  font-weight: 800;
 }
 .home-screen .yf-stack-tile.is-boss {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Cpath d='M2 1c1 4 2 8 6 12M14 1c-1 4-2 8-6 12' fill='none' stroke='%23FFFFFF' stroke-opacity='0.11' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #A380F3 0%, #744BC9 100%) !important;
-  border: 1.5px dashed #EFE6FF !important;
-  color: #FFFFFF !important;
-  text-shadow: 0 1px 0 rgba(48, 22, 102, 0.55);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), 0 3.5px 0 #4B2B92, 0 5px 10px rgba(36, 17, 5, 0.28) !important;
+  background: linear-gradient(180deg, #D9CBFA 0%, #B7A2EE 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
+  color: #3F2D68 !important;
+  text-shadow: none !important;
+  box-shadow: 0 3px 0 #8F7BCF, 0 5px 10px rgba(90, 60, 140, 0.18) !important;
 }
 .home-screen .yf-stack-tile.is-current {
-  min-width: 114px;
+  min-width: 120px;
   height: 36px;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Cpath d='M2 1c1 4 2 8 6 12M14 1c-1 4-2 8-6 12' fill='none' stroke='%23FFFFFF' stroke-opacity='0.12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #5BB82B 0%, #2F7D13 100%) !important;
-  border: 2px dashed #FFE58A !important;
-  color: #FFFDF6 !important;
-  text-shadow: 0 1.5px 0 #174906;
-  box-shadow: inset 0 1.5px 0 rgba(215, 255, 168, 0.45), 0 4px 0 #1B5208, 0 7px 14px rgba(24, 38, 10, 0.34) !important;
-  font-size: 17px;
+  background: linear-gradient(180deg, #B9F0CF 0%, #7FD6A6 100%) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.88) !important;
+  color: #15523A !important;
+  text-shadow: none !important;
+  box-shadow:
+    0 4px 0 #4FA97C,
+    0 0 0 3px rgba(255, 255, 255, 0.72),
+    0 8px 14px rgba(60, 120, 100, 0.24) !important;
+  font-size: 19px;
+  font-weight: 900;
 }
 
-/* Home Plump Knitted Green PLAY button — zero background box behind text */
+/* Home Plump Pastel Mint PLAY pill — crisp pine lettering & zero V-stripes */
 .home-screen .yf-juicy-play {
   position: relative;
   z-index: 5;
   width: min(100%, 340px) !important;
-  min-height: 64px !important;
+  min-height: 62px !important;
   border-radius: var(--radius-pill) !important;
-  border: 2.5px dashed #FFE27A !important;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16' viewBox='0 0 18 16'%3E%3Cpath d='M3 1c1 5 2 9 6 14M15 1c-1 5-2 9-6 14' fill='none' stroke='%23FFFFFF' stroke-opacity='0.11' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #52B125 0%, #297610 100%) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.88) !important;
+  background: linear-gradient(180deg, #C4F5D8 0%, #7FD6A6 100%) !important;
   box-shadow:
-    inset 0 2px 0 rgba(215, 255, 168, 0.45),
-    0 6px 0 #185106,
-    0 12px 20px rgba(32, 16, 5, 0.38) !important;
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    0 6px 0 #4FA97C,
+    0 12px 18px rgba(60, 120, 100, 0.28) !important;
+  color: #15523A !important;
 }
 .home-screen .yf-juicy-play > span,
 .home-screen .yf-juicy-play strong,
@@ -1584,20 +1675,25 @@
   box-shadow: none !important;
 }
 .home-screen .yf-juicy-play strong {
-  color: #FFF9EC !important;
-  text-shadow: 0 2px 0 #164C06 !important;
+  color: #15523A !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+  letter-spacing: 0.08em;
 }
 .home-screen .yf-juicy-play small {
-  color: #EBFCD8 !important;
+  color: #1E6B4D !important;
+  font-weight: 800 !important;
 }
 .home-screen .yf-juicy-play .home-play-icon {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #A1DE6B 0%, #65AD32 100%) !important;
-  border: 2px dashed #FFF8DB !important;
-  color: #FFFDF8 !important;
-  box-shadow: 0 2px 0 #26600C;
+  background: rgba(255, 255, 255, 0.68) !important;
+  border: 0 !important;
+  color: #15523A !important;
+  box-shadow: 0 2px 6px rgba(21, 82, 58, 0.14) !important;
+}
+.home-screen .yf-juicy-play svg {
+  color: #15523A !important;
 }
 
 /* Yarn Shop: Candy-striped awning, Cream stitched Freebie, Brown Tab Pill, Cream 2-Col Cards */
@@ -1813,8 +1909,33 @@
   font-size: 12px !important;
 }
 
-/* Shared Cream Stitched Bottom Dock with Warm Honey Knitted Active Tab */
-.home-screen .yf-dock,
+/* Cream-blush stitched Bottom Dock (zero V-stripes) */
+.home-screen .yf-dock {
+  position: relative;
+  z-index: 7;
+  width: calc(100% + 4px) !important;
+  margin: 0 -2px 2px !important;
+  padding: 6px 8px max(7px, env(safe-area-inset-bottom)) !important;
+  border-radius: 26px !important;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F3E9F6 100%) !important;
+  border: 2px dashed rgba(120, 90, 170, 0.35) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 5px 0 #CDBFE6,
+    0 10px 18px rgba(90, 60, 140, 0.24) !important;
+}
+.home-screen .yf-dock-tab {
+  min-height: 48px !important;
+  border-radius: 18px !important;
+  color: #3F2D68 !important;
+}
+.home-screen .yf-dock-tab.is-active {
+  background: linear-gradient(180deg, #FFDFEB 0%, #F7A3C0 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
+  color: #4A1D3A !important;
+  box-shadow: 0 3px 0 #D9779C, inset 0 1.5px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
 .shop-screen .yf-dock {
   position: relative;
   z-index: 7;
@@ -1822,26 +1943,20 @@
   margin: 0 -2px 2px !important;
   padding: 6px 8px max(7px, env(safe-area-inset-bottom)) !important;
   border-radius: 24px !important;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16' viewBox='0 0 18 16'%3E%3Cpath d='M3 1c1 5 2 9 6 14M15 1c-1 5-2 9-6 14' fill='none' stroke='%239B6B3B' stroke-opacity='0.06' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #FFF7E7 0%, #F2DEC0 100%) !important;
+  background: linear-gradient(180deg, #FFF7E7 0%, #F2DEC0 100%) !important;
   border: 2px solid #D3A369 !important;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.8),
     0 -2px 10px rgba(42, 20, 7, 0.18),
     0 4px 0 #8F5D2F !important;
 }
-.home-screen .yf-dock-tab,
 .shop-screen .yf-dock-tab {
   min-height: 48px !important;
   border-radius: 17px !important;
   color: #6A3C1E !important;
 }
-.home-screen .yf-dock-tab.is-active,
 .shop-screen .yf-dock-tab.is-active {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Cpath d='M2 1c1 4 2 8 6 12M14 1c-1 4-2 8-6 12' fill='none' stroke='%23FFFFFF' stroke-opacity='0.14' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #FFD34E 0%, #EE9818 100%) !important;
+  background: linear-gradient(180deg, #FFD34E 0%, #EE9818 100%) !important;
   border: 2px dashed #8F5213 !important;
   color: #4A240B !important;
   box-shadow: 0 3px 0 #B66B11, inset 0 1.5px 0 rgba(255, 255, 255, 0.6) !important;
