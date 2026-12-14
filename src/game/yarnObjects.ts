@@ -189,8 +189,13 @@ export type YarnMeshUserData = {
   lastHitH?: number
   partScale: number
   busy?: boolean
+  holding?: boolean
   outer?: Mesh
   strandIds?: string[]
+}
+
+export type YarnHoldSession = {
+  release: (restore: boolean) => void
 }
 
 export type YarnPullReport = {
@@ -378,6 +383,67 @@ export function pickSide(u: YarnMeshUserData, preferred?: 'top' | 'bottom'): 'to
   const hasBot = u.cutBot.value < 0.45
   if (hasTop && hasBot) return preferred ?? ((u.lastHitH ?? 0.75) < 0.5 ? 'bottom' : 'top')
   return hasTop ? 'top' : 'bottom'
+}
+
+// Smoothly makes the touched outer half invisible while holding so the actual
+// knitted inner yarn underneath is clearly revealed until the player lets go.
+export function startHoldReveal(mesh: Mesh, side: 'top' | 'bottom'): YarnHoldSession | null {
+  const u = mesh.userData as YarnMeshUserData
+  if (!u?.cutTop || !u?.cutBot || u.busy || u.pulls <= 0) return null
+  u.holding = true
+  const startTop = u.cutTop.value
+  const startBot = u.cutBot.value
+  const uniform = side === 'top' ? u.cutTop : u.cutBot
+  const from = side === 'top' ? Math.min(1, startTop) : Math.max(0, startBot)
+  const target = u.total >= 2 ? 0.5 : (side === 'top' ? 0.1 : 0.9)
+
+  let raf = 0
+  let cancelled = false
+  const t0 = performance.now()
+  const dur = 220
+
+  const stepReveal = (now: number) => {
+    if (cancelled) return
+    const p = Math.min(1, Math.max(0, (now - t0) / dur))
+    const ease = 1 - Math.pow(1 - p, 2)
+    uniform.value = from + (target - from) * ease
+    if (p < 1) raf = requestAnimationFrame(stepReveal)
+  }
+  raf = requestAnimationFrame(stepReveal)
+
+  return {
+    release: (restore: boolean) => {
+      if (cancelled) return
+      cancelled = true
+      if (raf) cancelAnimationFrame(raf)
+      if (!restore) {
+        u.holding = false
+        return
+      }
+      const curTop = u.cutTop.value
+      const curBot = u.cutBot.value
+      const rt0 = performance.now()
+      const rdur = 160
+      const stepRestore = (now: number) => {
+        if (u.busy) {
+          u.holding = false
+          return
+        }
+        const p = Math.min(1, Math.max(0, (now - rt0) / rdur))
+        const ease = 1 - Math.pow(1 - p, 2)
+        u.cutTop.value = curTop + (startTop - curTop) * ease
+        u.cutBot.value = curBot + (startBot - curBot) * ease
+        if (p < 1) {
+          requestAnimationFrame(stepRestore)
+        } else {
+          u.cutTop.value = startTop
+          u.cutBot.value = startBot
+          u.holding = false
+        }
+      }
+      requestAnimationFrame(stepRestore)
+    },
+  }
 }
 
 // Pass raycast hits (nearest first). Unravelled areas are invisible, so they are

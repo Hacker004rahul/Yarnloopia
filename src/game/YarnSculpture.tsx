@@ -16,6 +16,8 @@ import {
   pickSide,
   pickYarn,
   pullYarn,
+  startHoldReveal,
+  type YarnHoldSession,
   type YarnMeshUserData,
 } from './yarnObjects'
 
@@ -73,6 +75,15 @@ function KnittedSculptureObject({
   const errorKey = useGameStore(state => state.errorFeedbackKey)
   const pendingPowerPull = useGameStore(state => state.pendingPowerPull)
   const downPoint = useRef<{ x: number; y: number } | null>(null)
+  const holdRef = useRef<{
+    hit: THREE.Mesh
+    strandId: string
+    touchedSide: 'top' | 'bottom'
+    x: number
+    y: number
+    startedAt: number
+    session: YarnHoldSession
+  } | null>(null)
   const inFlightBoxes = useRef<Map<string, number>>(new Map())
   const inFlightSlots = useRef(0)
   const shakeUntil = useRef(0)
@@ -89,7 +100,7 @@ function KnittedSculptureObject({
       if (!(child as THREE.Mesh).isMesh) return
       const mesh = child as THREE.Mesh
       const u = mesh.userData as YarnMeshUserData
-      if (!u.cutTop || !u.cutBot || u.busy) return
+      if (!u.cutTop || !u.cutBot || u.busy || u.holding) return
 
       if (u.total >= 2) {
         const topAvail = strandStates[`l${level}-m${u.meshIndex}-course-1`]?.collectionState === 'available'
@@ -215,15 +226,119 @@ function KnittedSculptureObject({
     return null
   }
 
+  const finishHold = (clientX: number, clientY: number) => {
+    const activeHold = holdRef.current
+    if (!activeHold) return false
+    holdRef.current = null
+    if (orbitControls) orbitControls.enabled = true
+
+    const heldMs = performance.now() - activeHold.startedAt
+    const dist = Math.hypot(clientX - activeHold.x, clientY - activeHold.y)
+
+    // Hold >= 230ms (or dragged off): restore outer yarn cleanly after peeking inner yarn!
+    if (heldMs >= 230 || dist > 12) {
+      activeHold.session.release(true)
+      return true
+    }
+
+    // Crisp tap (< 230ms): continue smoothly from hold-peel into full unravel extraction
+    activeHold.session.release(false)
+    const u = activeHold.hit.userData as YarnMeshUserData
+    const state = useGameStore.getState()
+    if (state.collectionStatus !== 'playing' || state.recoveryOpen) {
+      activeHold.session.release(true)
+      return true
+    }
+
+    const reservation = reserveDestination(u.colorHex, activeHold.strandId)
+    if (!reservation) {
+      activeHold.session.release(true)
+      state.selectStrand(activeHold.strandId)
+      return true
+    }
+
+    playYarnSound('pull')
+    pullYarn(
+      THREE,
+      activeHold.hit,
+      () => {
+        reservation.release()
+        const latest = useGameStore.getState()
+        if (latest.collectionStatus !== 'playing') return
+        if (latest.selectStrand(activeHold.strandId)) {
+          latest.beginUnravel(activeHold.strandId)
+          latest.completeUnravel(activeHold.strandId)
+        }
+      },
+      reservation.getTargetLocal,
+      activeHold.touchedSide,
+    )
+    return true
+  }
+
+  useEffect(() => {
+    const onWinUp = (ev: PointerEvent) => {
+      if (holdRef.current) finishHold(ev.clientX, ev.clientY)
+    }
+    window.addEventListener('pointerup', onWinUp)
+    window.addEventListener('pointercancel', onWinUp)
+    return () => {
+      window.removeEventListener('pointerup', onWinUp)
+      window.removeEventListener('pointercancel', onWinUp)
+      if (holdRef.current) {
+        holdRef.current.session.release(true)
+        holdRef.current = null
+      }
+      if (orbitControls) orbitControls.enabled = true
+    }
+  }, [objectGroup])
+
   const handlePointerDown = (event: ThreeEvent<PointerEvent>) => {
     if (event.button !== 0) return
     downPoint.current = { x: event.clientX, y: event.clientY }
+
+    const state = useGameStore.getState()
+    if (state.collectionStatus !== 'playing' || state.recoveryOpen) return
+
+    const hit = pickYarn(event.intersections)
+    if (!hit) return
+
+    const u = hit.userData as YarnMeshUserData
+    const touchedSide = pickSide(u)
+    const strandId = strandIdForMeshSide(level, u)
+    const progress = state.strandStates[strandId]
+    if (!progress || progress.collectionState !== 'available' || progress.accessibilityState === 'blocked') return
+
+    event.stopPropagation()
+    if (orbitControls) orbitControls.enabled = false
+    const session = startHoldReveal(hit, touchedSide)
+    if (!session) {
+      if (orbitControls) orbitControls.enabled = true
+      return
+    }
+    playYarnSound('select')
+    holdRef.current = {
+      hit,
+      strandId,
+      touchedSide,
+      x: event.clientX,
+      y: event.clientY,
+      startedAt: performance.now(),
+      session,
+    }
   }
 
   const handlePointerUp = (event: ThreeEvent<PointerEvent>) => {
-    if (event.button !== 0 || !downPoint.current) return
-    const dist = Math.hypot(event.clientX - downPoint.current.x, event.clientY - downPoint.current.y)
+    if (event.button !== 0) return
+    const down = downPoint.current
     downPoint.current = null
+    if (holdRef.current) {
+      event.stopPropagation()
+      finishHold(event.clientX, event.clientY)
+      return
+    }
+    if (!down) return
+    const dist = Math.hypot(event.clientX - down.x, event.clientY - down.y)
     if (dist > 7) return
 
     event.stopPropagation()
@@ -234,7 +349,6 @@ function KnittedSculptureObject({
     const state = useGameStore.getState()
     if (state.collectionStatus !== 'playing' || state.recoveryOpen) return
 
-    const touchedSide = pickSide(u)
     const strandId = strandIdForMeshSide(level, u)
     const progress = state.strandStates[strandId]
     if (!progress || progress.collectionState !== 'available') return
@@ -244,30 +358,6 @@ function KnittedSculptureObject({
       playYarnSound('error')
       return
     }
-
-    const reservation = reserveDestination(u.colorHex, strandId)
-    if (!reservation) {
-      // No active basket or waiting slot capacity remains: let store trigger recovery modal.
-      state.selectStrand(strandId)
-      return
-    }
-
-    playYarnSound('pull')
-    pullYarn(
-      THREE,
-      hit,
-      () => {
-        reservation.release()
-        const latest = useGameStore.getState()
-        if (latest.collectionStatus !== 'playing') return
-        if (latest.selectStrand(strandId)) {
-          latest.beginUnravel(strandId)
-          latest.completeUnravel(strandId)
-        }
-      },
-      reservation.getTargetLocal,
-      touchedSide,
-    )
   }
 
   useEffect(() => {

@@ -888,7 +888,7 @@ function AdPlayerModal({
   )
 }
 
-function RescueModals({ onShop }: { onShop: () => void }) {
+function RescueModals({ onShop, onHome }: { onShop: () => void; onHome: () => void }) {
   const recoveryOpen = useGameStore(state => state.recoveryOpen)
   const recoveryKey = useGameStore(state => state.recoveryKey)
   const collectionStatus = useGameStore(state => state.collectionStatus)
@@ -947,6 +947,14 @@ function RescueModals({ onShop }: { onShop: () => void }) {
               >
                 <RotateCcw size={18}/>
                 <span>Retry</span>
+              </button>
+              <button
+                type="button"
+                className="ui-rescue-home-btn"
+                onClick={onHome}
+              >
+                <Home size={16}/>
+                <span>Back to Home</span>
               </button>
             </div>
             {!affordableBox && (
@@ -1032,9 +1040,9 @@ function Game({ go }: { go: (s: Screen) => void }) {
       {/* A. Top HUD — navigation, woven baskets, and waiting holes */}
       <header className="ui-game-hud">
         <div className="ui-game-topbar">
-          <div className="ui-game-nav">
-            <IconButton variant="cream" shape="squircle" onClick={() => go('menu')} aria-label="Back to menu">
-              <ArrowLeft size={20}/>
+        <div className="ui-game-nav">
+            <IconButton variant="cream" shape="squircle" onClick={() => go('menu')} aria-label="Exit to home">
+              <Home size={19}/>
             </IconButton>
             <IconButton variant="honey" shape="circle" onClick={() => go('settings')} aria-label="Settings">
               <Settings size={20}/>
@@ -1131,11 +1139,12 @@ function Game({ go }: { go: (s: Screen) => void }) {
         </div>
       </footer>
 
-      {/* Win Modal */}
+      {/* Win Modal — Pastel Wool & Yarn Craft Style */}
       <Modal
         open={collectionStatus === 'won' && winModalReady}
         ribbonText="LEVEL CLEARED!"
         ribbonVariant="coral"
+        className="ui-win-modal"
         ariaLabelledBy="ui-win-title"
       >
         <div className="ui-modal-stars" aria-label={`${earnedStars} of 3 stars`}>
@@ -1150,8 +1159,8 @@ function Game({ go }: { go: (s: Screen) => void }) {
           ))}
         </div>
         <h2 id="ui-win-title" className="ui-modal-heading">Level Complete!</h2>
-        <div className="ui-modal-reward">
-          <span className="ui-modal-reward-icon"><CoinIcon size={26}/></span>
+        <div className="ui-modal-reward ui-win-reward">
+          <span className="ui-modal-reward-icon"><Star size={20} fill="currentColor"/></span>
           <div className="ui-modal-reward-meta">
             <span>COINS EARNED</span>
             <strong className="yf-result-earned">+{totalWonCoins}</strong>
@@ -1168,21 +1177,24 @@ function Game({ go }: { go: (s: Screen) => void }) {
           </div>
         </div>
         {lastAchievementCoins > 0 && (
-          <Badge variant="honey"><Sparkles size={12}/> 3-Star Bonus +{lastAchievementCoins}</Badge>
+          <Badge variant="honey" className="ui-win-bonus"><Sparkles size={13}/> 3-Star Bonus +{lastAchievementCoins}</Badge>
         )}
         <div className="ui-modal-actions">
-          <Button variant="mint" size="lg" fullWidth rightIcon={<ChevronRight size={20}/>} onClick={continueLevel}>
+          <Button variant="mint" size="lg" fullWidth className="ui-win-btn ui-win-btn--mint" rightIcon={<ChevronRight size={20}/>} onClick={continueLevel}>
             CONTINUE
           </Button>
-          <Button variant="cream" fullWidth onClick={restartLevel}>
+          <Button variant="lavender" fullWidth className="ui-win-btn ui-win-btn--lav" onClick={restartLevel}>
             PLAY AGAIN
           </Button>
+          <button type="button" className="ui-modal-home-link" onClick={() => go('menu')}>
+            <Home size={15}/> Back to Home
+          </button>
         </div>
       </Modal>
 
       <CoinRewardFlight active={collectionStatus === 'won' && winModalReady} amount={totalWonCoins} onArrive={() => setWalletPulse(true)}/>
       <WaitingYarnTransferFlight/>
-      <RescueModals onShop={() => go('shop')}/>
+      <RescueModals onShop={() => go('shop')} onHome={() => go('menu')}/>
       <CollectionFeedback/>
     </main>
   )
